@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 5: Ứng dụng AI Tạo sinh trong Sáng tạo Nội dung Số</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030712; --card: #0b0f19; --text: #f3f4f6;
+      --muted: #9ca3af; --primary: #ff007f; --accent: #00f0ff;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 30px; margin: 0; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    h1 {
+      font-size: 2.2rem; font-weight: 800; color: #fff; margin-bottom: 5px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .badge { display: inline-block; padding: 4px 12px; background: rgba(0, 240, 255, 0.1); border: 1px solid var(--accent); border-radius: 99px; color: var(--accent); font-size: 0.8rem; margin-bottom: 25px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+    h2 { font-size: 1.4rem; color: #fff; margin-top: 0; margin-bottom: 15px; border-left: 4px solid var(--primary); padding-left: 12px; }
+    h3 { font-size: 1.05rem; color: var(--accent); margin-top: 0; margin-bottom: 8px; }
+    p { color: var(--muted); font-size: 1rem; margin-bottom: 12px; }
+    strong { color: #fff; }
+    ul li { color: var(--muted); margin-bottom: 7px; }
+    .prompt-box {
+      font-family: 'JetBrains Mono', monospace; background: #02040a;
+      padding: 14px; border-radius: 8px; border: 1px solid var(--border);
+      color: var(--accent); font-size: 0.82rem; margin: 10px 0; white-space: pre-wrap;
+    }
+    .tool-step { border-left: 3px solid var(--primary); padding-left: 16px; margin-bottom: 22px; }
+    .tool-label {
+      display: inline-block; background: rgba(255,0,127,0.1);
+      border: 1px solid rgba(255,0,127,0.3); color: var(--primary);
+      font-size: 0.75rem; padding: 3px 10px; border-radius: 99px; margin-bottom: 8px;
+    }
+    .eval-box { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-top: 10px; }
+    .eval-box .plus { color: #10b981; font-weight: 600; }
+    .eval-box .minus { color: #ef4444; font-weight: 600; }
+    /* Infographic mockup */
+    .infographic-mockup { background: #02040a; border: 1px solid var(--border); border-radius: 12px; padding: 25px; margin-top: 15px; text-align: center; }
+    .info-header h3 { font-size: 1.2rem; margin: 0; color: #fff; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .info-header p { font-size: 0.85rem; color: var(--muted); margin-top: 5px; margin-bottom: 20px; }
+    .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 600px) { .info-grid { grid-template-columns: 1fr; } }
+    .info-pillar { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-align: left; border-top: 4px solid var(--accent); }
+    .pillar-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .info-pillar h4 { font-size: 1rem; margin: 0 0 6px 0; color: #fff; }
+    .info-pillar p { font-size: 0.8rem; margin: 0; }
+    
+    .img-preview {
+      width: 100%;
+      max-width: 600px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 0, 127, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Bài 5: Ứng dụng AI Tạo sinh trong Sáng tạo Nội dung Số</h1>
+    <div class="badge">AI Tạo sinh &amp; Thiết kế Đồ họa</div>
+
+    <!-- MỤC TIÊU -->
+    <div class="card">
+      <h2>I. Mục tiêu Bài tập</h2>
+      <p>Bài tập hướng đến các mục tiêu học tập cụ thể sau:</p>
+      <ul>
+        <li><strong>Nắm vững quy trình tích hợp đa công cụ AI:</strong> Phối hợp 3 loại công cụ AI chuyên biệt (văn bản, hình ảnh, thiết kế bố cục) để tạo ra một sản phẩm truyền thông hoàn chỉnh.</li>
+        <li><strong>Thực hành biên tập và tinh chỉnh đầu ra AI:</strong> Không chỉ sử dụng kết quả AI nguyên văn mà có khả năng đánh giá, chỉnh sửa và "thổi hồn" vào sản phẩm bằng tư duy sáng tạo cá nhân.</li>
+        <li><strong>Phân tích điểm mạnh và hạn chế của từng công cụ AI:</strong> Hình thành kỹ năng lựa chọn công cụ phù hợp theo từng giai đoạn của quy trình sáng tạo nội dung số.</li>
+      </ul>
+      <p><strong>Chủ đề Infographic:</strong> 5 bước bảo vệ dữ liệu cá nhân trên không gian mạng</p>
+      <p><strong>Công cụ AI sử dụng:</strong></p>
+      <ul>
+        <li><strong>Google Gemini (ChatGPT):</strong> Lên ý tưởng, viết nội dung và biên tập ngôn ngữ.</li>
+        <li><strong>Bing Image Creator (DALL-E 3):</strong> Tạo bộ icon minh họa dạng 3D phong cách công nghệ (cyber).</li>
+        <li><strong>Canva AI (Magic Design &amp; Magic Write):</strong> Hỗ trợ tạo bố cục và thiết kế sản phẩm cuối.</li>
+      </ul>
+      <div style="text-align: center; margin-top: 15px;">
+        <a href="bai_lam_5.pdf" target="_blank" class="download-btn">
+          📄 Xem / Tải Báo Cáo PDF Gốc (Bài làm 5)
+        </a>
+      </div>
+    </div>
+
+    <!-- TÓM TẮT QUÁ TRÌNH -->
+    <div class="card">
+      <h2>II. Tóm tắt Quá trình Sáng tạo</h2>
+      <p>Dự án được thực hiện theo quy trình 3 bước tuần tự, mỗi bước ứng với một công cụ AI chuyên biệt:</p>
+      <ul>
+        <li><strong>Bước 1 — Tạo nội dung văn bản (Gemini):</strong> Sử dụng prompt vai trò "chuyên gia an ninh mạng" để yêu cầu AI viết nội dung cô đọng 5 bước theo định dạng infographic. Sau đó biên tập thủ công để tăng tính sinh động và phù hợp với ngôn ngữ của đối tượng là sinh viên.</li>
+        <li><strong>Bước 2 — Tạo hình ảnh minh họa (DALL-E 3):</strong> Thiết kế prompt chi tiết với phong cách 3D neon cyberpunk để tạo bộ icon đồng nhất. Sau đó xử lý hậu kỳ bằng Remove.bg để có icon PNG trong suốt sẵn sàng ghép layout.</li>
+        <li><strong>Bước 3 — Thiết kế bố cục (Canva AI):</strong> Dùng Magic Design để tạo khung màu sắc ban đầu, sau đó can thiệp sâu: thay toàn bộ icon mặc định bằng bộ icon 3D tự tạo, sắp xếp nội dung dạng zic-zắc, chuẩn hóa typography.</li>
+      </ul>
+    </div>
+
+
+    <div class="card">
+      <h2>II. Quá trình Sáng tạo &amp; Tích hợp AI</h2>
+
+      <div class="tool-step">
+        <div class="tool-label">Công cụ 1 · Google Gemini — Tạo văn bản</div>
+        <h3>Prompt đã sử dụng:</h3>
+        <div class="prompt-box">"Đóng vai một chuyên gia an ninh mạng. Hãy viết nội dung cho Infographic về '5 bước bảo vệ dữ liệu cá nhân trên internet' dành cho sinh viên. Viết thật ngắn gọn, mỗi bước gồm 1 tiêu đề phụ (dưới 5 chữ) và 1 câu giải thích (không quá 15 chữ). Ngôn ngữ hiện đại, thực tế."</div>
+        <div class="eval-box">
+          <p><span class="plus">✔ Điểm mạnh:</span> Các bước rất chuẩn xác về chuyên môn (mật khẩu, xác thực 2 lớp, cảnh giác link lạ). Cấu trúc rõ ràng.</p>
+          <p><span class="minus">✘ Hạn chế:</span> Một số câu còn hơi rập khuôn và mang tính lý thuyết, chưa "bắt tai" với infographic.</p>
+          <p><strong>Chỉnh sửa thủ công:</strong> Ví dụ: "Sử dụng mật khẩu mạnh: Kết hợp chữ hoa, chữ thường và số" → <span style="color:var(--accent)">"Mật khẩu 'khó nhằn': Pha trộn chữ, số và ký tự đặc biệt!"</span></p>
+        </div>
+      </div>
+
+      <div class="tool-step">
+        <div class="tool-label">Công cụ 2 · Bing Image Creator (DALL-E 3) — Tạo hình ảnh</div>
+        <h3>Prompt tạo icon minh họa:</h3>
+        <div class="prompt-box">Prompt icon Mật khẩu:
+"A 3D icon of a futuristic digital padlock with neon blue and purple lights, clean white background, minimal style, high quality."
+
+Prompt icon Link lừa đảo:
+"A 3D cute illustration of a computer screen showing a warning sign with a fishing hook, cyber scam concept, colorful, clean white background, minimal style."</div>
+        <div class="eval-box">
+          <p><span class="plus">✔ Kết quả:</span> Icon 3D bắt mắt, đúng màu neon công nghệ, ánh sáng và đổ bóng sắc nét.</p>
+          <p><span class="minus">✘ Hạn chế:</span> Không tạo được ảnh nền trong suốt (PNG) trực tiếp; cần vài lần thử để có phong cách đồng nhất.</p>
+          <p><strong>Chỉnh sửa:</strong> Tách nền bằng Remove.bg → icon PNG trong suốt. Chọn lọc thống nhất góc chiếu sáng và tỷ lệ kích thước.</p>
+        </div>
+      </div>
+
+      <div class="tool-step">
+        <div class="tool-label">Công cụ 3 · Canva AI — Thiết kế bố cục</div>
+        <h3>Yêu cầu Magic Design:</h3>
+        <div class="prompt-box">"Cybersecurity infographic template, blue and neon colors"</div>
+        <div class="eval-box">
+          <p><span class="plus">✔ Kết quả:</span> Template tạo ra khung màu cơ bản nhanh, giúp vượt qua hội chứng "sợ trang giấy trắng".</p>
+          <p><span class="minus">✘ Hạn chế:</span> Bố cục tự động khá an toàn, rập khuôn; cần can thiệp sâu để tạo sự khác biệt.</p>
+          <p><strong>Chỉnh sửa (đóng góp cá nhân &gt;50%):</strong> Thay toàn bộ icon vector mặc định bằng bộ icon 3D tự tạo; sắp xếp khối văn bản dạng zic-zắc; đổi phông Montserrat (tiêu đề) và Roboto (nội dung).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>III. Sản phẩm Infographic hoàn thiện</h2>
+      <p>Bản in thiết kế Infographic <strong>"5 bước bảo vệ dữ liệu cá nhân trên không gian mạng"</strong> được hoàn thiện nhờ sự hỗ trợ của các công cụ AI tạo sinh và thiết kế đồ họa:</p>
+      <img src="infographic_mockup.png" alt="Cybersecurity Infographic Mockup" class="img-preview">
+      
+      <p style="margin-top: 25px;">Cấu trúc và luồng nội dung chi tiết của Infographic:</p>
+      <div class="infographic-mockup">
+        <div class="info-header">
+          <h3>5 BƯỚC BẢO VỆ DỮ LIỆU CÁ NHÂN TRÊN MẠNG</h3>
+          <p>Hướng dẫn thực hành cho học sinh, sinh viên — Cyber Security Infographic</p>
+        </div>
+        <div class="info-grid">
+          <div class="info-pillar" style="border-top-color:#ff007f">
+            <div class="pillar-icon">🔐</div>
+            <h4>Mật khẩu 'khó nhằn'</h4>
+            <p>Pha trộn chữ hoa, chữ thường, số và ký tự đặc biệt!</p>
+          </div>
+          <div class="info-pillar" style="border-top-color:#00f0ff">
+            <div class="pillar-icon">🛡️</div>
+            <h4>Khóa 2 lớp (2FA)</h4>
+            <p>Thêm một lớp khiên bảo vệ tài khoản — bật ngay hôm nay.</p>
+          </div>
+          <div class="info-pillar" style="border-top-color:#a855f7">
+            <div class="pillar-icon">🎣</div>
+            <h4>'Say no' với link lạ</h4>
+            <p>Cảnh giác trước các bẫy lừa đảo (Phishing) trên email, zalo.</p>
+          </div>
+          <div class="info-pillar" style="border-top-color:#10b981">
+            <div class="pillar-icon">☁️</div>
+            <h4>Cập nhật phần mềm</h4>
+            <p>Luôn dùng phiên bản mới nhất để vá các lỗ hổng bảo mật.</p>
+          </div>
+          <div class="info-pillar" style="border-top-color:#f59e0b; grid-column: span 2;">
+            <div class="pillar-icon">📵</div>
+            <h4>Dùng Wi-Fi công cộng cẩn thận</h4>
+            <p>Không đăng nhập tài khoản quan trọng khi dùng mạng công cộng — dùng VPN nếu cần.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>V. Nhận xét &amp; Đánh giá Tổng thể</h2>
+      <ul>
+        <li><strong>Google Gemini:</strong> Xử lý nhanh, có khả năng hệ thống hóa kiến thức an ninh mạng thành các bước logic chính xác. Tuy nhiên văn phong đôi khi còn khô cứng, thiếu tính sáng tạo — người dùng cần đóng vai trò biên tập viên để làm cho câu chữ trở nên sinh động hơn.</li>
+        <li><strong>Bing Image Creator:</strong> Có khả năng chuyển hóa ý tưởng trừu tượng (bảo mật, lừa đảo) thành hình ảnh 3D trực quan, thẩm mỹ cao chỉ trong vài giây. Hạn chế là không thể tạo ảnh nền trong suốt (PNG) trực tiếp và đôi khi cần thử nhiều lần mới đạt được phong cách đồng nhất giữa các icon.</li>
+        <li><strong>Canva AI:</strong> Tính năng Magic Design giúp vượt qua "hội chứng sợ trang giấy trắng", gợi ý phối màu nền nhanh chóng. Tuy nhiên, bố cục tự động thường khá an toàn và khuôn mẫu — thẩm mỹ cá nhân và khả năng căn chỉnh của người dùng vẫn là yếu tố quyết định chất lượng sản phẩm cuối.</li>
+        <li><strong>Bài học quan trọng nhất:</strong> AI rút ngắn đáng kể giai đoạn tìm ý tưởng và tạo nguyên liệu thô, nhưng con người vẫn giữ vai trò không thể thay thế trong khâu biên tập, kiểm chứng và định hướng sáng tạo để tạo ra sản phẩm có giá trị thực sự.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

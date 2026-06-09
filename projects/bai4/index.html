@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 4: Sử dụng Công cụ Hợp tác Trực tuyến cho Dự án Nhóm</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030712; --card: #0b0f19; --text: #f3f4f6;
+      --muted: #9ca3af; --primary: #ff007f; --accent: #00f0ff;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 30px; margin: 0; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    h1 {
+      font-size: 2.2rem; font-weight: 800; color: #fff; margin-bottom: 5px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .badge { display: inline-block; padding: 4px 12px; background: rgba(0, 240, 255, 0.1); border: 1px solid var(--accent); border-radius: 99px; color: var(--accent); font-size: 0.8rem; margin-bottom: 25px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+    h2 { font-size: 1.4rem; color: #fff; margin-top: 0; margin-bottom: 15px; border-left: 4px solid var(--primary); padding-left: 12px; }
+    h3 { font-size: 1.05rem; color: #fff; margin-top: 0; margin-bottom: 10px; }
+    p { color: var(--muted); font-size: 1rem; margin-bottom: 12px; }
+    strong { color: #fff; }
+    ul li { color: var(--muted); margin-bottom: 8px; }
+    /* Tool cards */
+    .tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 15px; }
+    @media (max-width: 600px) { .tools-grid { grid-template-columns: 1fr; } }
+    .tool-card { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+    .tool-card h3 { font-size: 1rem; display: flex; gap: 10px; align-items: center; }
+    .tool-icon { font-size: 1.5rem; }
+    /* Kanban */
+    .kanban-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+    @media (max-width: 650px) { .kanban-board { grid-template-columns: 1fr; } }
+    .kanban-col { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 10px; padding: 15px; }
+    .kanban-col h3 { font-size: 1rem; margin-top: 0; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .kanban-col h3 span { background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 20px; font-size: 0.8rem; }
+    .kanban-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 10px; font-size: 0.85rem; }
+    .kanban-card h4 { margin: 0 0 5px 0; color: #fff; font-size: 0.9rem; }
+    .kanban-card p { margin: 0 0 7px 0; font-size: 0.78rem; }
+    .kanban-meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--accent); }
+    .folder-tree { font-family: monospace; background: #02040a; padding: 16px; border-radius: 8px; border: 1px solid var(--border); color: #10b981; font-size: 0.85rem; }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 0, 127, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Bài 4: Sử dụng Công cụ Hợp tác Trực tuyến cho Dự án Nhóm</h1>
+    <div class="badge">Hợp tác số &amp; Quản trị Dự án</div>
+
+    <!-- MỤC TIÊU BÀI TẬP -->
+    <div class="card">
+      <h2>I. Mục tiêu Bài tập</h2>
+      <p>Bài tập hướng đến các mục tiêu học tập cụ thể sau:</p>
+      <ul>
+        <li><strong>Thiết lập hệ sinh thái công cụ hợp tác số:</strong> Kết nối Trello, Google Drive, Google Docs và Discord thành một quy trình làm việc nhóm nhất quán, hiệu quả.</li>
+        <li><strong>Quản lý tiến trình theo mô hình Kanban:</strong> Áp dụng cấu trúc 3 cột (Cần Làm / Đang Làm / Hoàn Thành) để trực quan hóa tiến độ và cập nhật đều đặn.</li>
+        <li><strong>Tương tác và hỗ trợ đồng đội hiệu quả:</strong> Sử dụng Discord để trao đổi theo thời gian thực và tính năng Comment trên Google Docs để góp ý xây dựng nội dung nhóm.</li>
+      </ul>
+      <div style="text-align: center; margin-bottom: 15px;">
+        <a href="bai_lam_4.pdf" target="_blank" class="download-btn">
+          📄 Xem / Tải Báo Cáo PDF Gốc (Bài làm 4)
+        </a>
+      </div>
+    </div>
+
+    <!-- TÓM TẮT QUÁ TRÌNH THỰC HIỆN -->
+    <div class="card">
+      <h2>II. Tóm tắt Quá trình Thực hiện &amp; Thiết lập Công cụ</h2>
+      <p><strong>Tên dự án:</strong> Dự án Nhập môn Công nghệ số và AI &nbsp;|&nbsp; <strong>Thời gian:</strong> 1 tuần</p>
+      <p>Để phối hợp nhóm hiệu quả, em đã chủ động thiết lập bộ 4 công cụ phù hợp nhất cho dự án:</p>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <h3><span class="tool-icon">📋</span> Trello</h3>
+          <p>Quản lý các đầu việc (Tasks) theo dạng Kanban. Mỗi thẻ công việc gắn mô tả chi tiết và deadline rõ ràng.</p>
+        </div>
+        <div class="tool-card">
+          <h3><span class="tool-icon">☁️</span> Google Drive</h3>
+          <p>Lưu trữ dữ liệu tập trung, cấu trúc thư mục 2 cấp giúp toàn nhóm truy cập nhất quán.</p>
+        </div>
+        <div class="tool-card">
+          <h3><span class="tool-icon">📝</span> Google Docs</h3>
+          <p>Cả nhóm cùng soạn thảo nội dung báo cáo trực tiếp, sử dụng tính năng Comment để góp ý chéo.</p>
+        </div>
+        <div class="tool-card">
+          <h3><span class="tool-icon">💬</span> Discord</h3>
+          <p>Kênh liên lạc chính của nhóm: nhắc nhở deadline, báo cáo tiến độ, và đặt câu hỏi khi cần.</p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="card">
+      <h2>II. Quản lý Tác vụ &amp; Tiến trình (Trello Kanban)</h2>
+      <p>Em đã tạo các thẻ công việc cụ thể và cập nhật trạng thái <strong>ít nhất 3 lần/tuần</strong> vào Thứ Hai (bắt đầu), Thứ Tư (đang thực hiện) và Thứ Sáu (hoàn thành).</p>
+
+      <div class="kanban-board">
+        <!-- To Do -->
+        <div class="kanban-col">
+          <h3 style="color:var(--primary);">Cần Làm <span>2</span></h3>
+          <div class="kanban-card">
+            <h4>Thiết kế slide thuyết trình</h4>
+            <p>Tạo bố cục và chọn template phù hợp với dự án.</p>
+            <div class="kanban-meta"><span>👤 Trần Ngọc Anh</span><span>📅 Hạn: 03/05</span></div>
+          </div>
+          <div class="kanban-card">
+            <h4>Viết phần kết luận báo cáo</h4>
+            <p>Tổng hợp điểm đã học và đề xuất cải tiến.</p>
+            <div class="kanban-meta"><span>👤 Cả nhóm</span><span>📅 Hạn: 05/05</span></div>
+          </div>
+        </div>
+        <!-- In Progress -->
+        <div class="kanban-col">
+          <h3 style="color:var(--accent);">Đang Làm <span>1</span></h3>
+          <div class="kanban-card" style="border-color:var(--accent)">
+            <h4>Lập dàn ý báo cáo</h4>
+            <p>Phác thảo cấu trúc phần thân bài và phân chia nhiệm vụ viết.</p>
+            <div class="kanban-meta"><span style="color:var(--accent)">👤 Trần Ngọc Anh</span><span>⏳ Đang chạy</span></div>
+          </div>
+        </div>
+        <!-- Done -->
+        <div class="kanban-col">
+          <h3 style="color:#10b981;">Đã Xong <span>2</span></h3>
+          <div class="kanban-card">
+            <h4>Tìm tài liệu tham khảo</h4>
+            <p>Sưu tầm 5+ nguồn học thuật uy tín (Google Scholar, IEEE).</p>
+            <div class="kanban-meta"><span style="color:#10b981">✔ Hoàn thành</span><span>28/04</span></div>
+          </div>
+          <div class="kanban-card">
+            <h4>Tạo cấu trúc thư mục Drive</h4>
+            <p>Thiết lập thư mục gốc và 3 thư mục con phân loại tài liệu.</p>
+            <div class="kanban-meta"><span style="color:#10b981">✔ Hoàn thành</span><span>26/04</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>III. Tương tác &amp; Hỗ trợ Đồng đội</h2>
+      <ul>
+        <li><strong>Discord:</strong> Nhắc nhở thành viên về deadline, đặt câu hỏi về các phần nội dung chưa rõ, báo cáo tiến độ làm việc thường xuyên.</li>
+        <li><strong>Google Docs:</strong> Sử dụng tính năng "Nhận xét" (Comment) để góp ý cho các thành viên khác, giúp nội dung bài tập được hoàn thiện và mạch lạc hơn.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>IV. Quản lý Tài nguyên &amp; Tệp tin (Google Drive)</h2>
+      <p>Em đã tạo thư mục dự án với cấu trúc 2 cấp rõ ràng:</p>
+      <pre class="folder-tree">📂 Dự án nhập môn công nghệ số và AI/
+├── 📂 01_Tai_lieu_nghien_cuu/      # Bài báo, sách tham khảo
+├── 📂 02_Ban_thao_Noi_dung/        # Tệp Google Docs đang soạn
+└── 📂 03_Hinh_anh_minh_chung/     # Ảnh chụp màn hình Trello, Discord</pre>
+      <p>Quy tắc đặt tên tệp thống nhất (snake_case, có số phiên bản) đảm bảo không bị đè dữ liệu của các thành viên khác.</p>
+    </div>
+
+    <!-- NHẬN XÉT & ĐÁNH GIÁ -->
+    <div class="card">
+      <h2>V. Nhận xét &amp; Đánh giá kết quả</h2>
+      <p>
+        Qua dự án 1 tuần, em nhận thấy việc kết hợp bộ 4 công cụ (Trello — Google Drive — Google Docs — Discord) tạo ra một luồng làm việc nhóm rõ ràng, tránh được tình trạng chồng chéo kênh thông tin. Mỗi công cụ phục vụ một vai trò riêng biệt và bổ trợ cho nhau hiệu quả.
+      </p>
+      <p>
+        Mô hình Kanban trên Trello giúp trực quan hóa rõ ràng trạng thái tiến độ từng nhiệm vụ, giảm đáng kể tình trạng bỏ sót công việc hoặc trùng lặp đầu việc giữa các thành viên. Tính năng Comment trên Google Docs là điểm sáng vì cho phép nhóm góp ý đồng bộ mà không làm mất nội dung gốc.
+      </p>
+      <p>
+        <strong>Điểm cần cải thiện:</strong> Một số trao đổi quan trọng trên Discord bị đẩy trôi do tin nhắn không được ghim lại. Trong các dự án tiếp theo, cần sử dụng tính năng thread hoặc khu vực thông báo riêng cho các quyết định cần lưu trữ lâu dài.
+      </p>
+    </div>
+
+  </div>
+</body>
+</html>

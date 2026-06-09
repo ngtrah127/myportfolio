@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 6: Đạo đức & Trách nhiệm khi sử dụng AI trong Học tập</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030712;
+      --card: #0b0f19;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --primary: #ff007f;
+      --accent: #00f0ff;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 30px;
+      margin: 0;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 5px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 99px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      margin-bottom: 25px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    h2 {
+      font-size: 1.4rem;
+      color: #fff;
+      margin-top: 0;
+      margin-bottom: 15px;
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+    }
+    h3 {
+      font-size: 1.1rem;
+      color: #fff;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+    p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 15px;
+    }
+    ul, ol {
+      color: var(--muted);
+      padding-left: 20px;
+      margin-bottom: 15px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    strong {
+      color: #fff;
+    }
+    /* Comparison Box */
+    .ethics-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+    }
+    .ethics-table th, .ethics-table td {
+      border: 1px solid var(--border);
+      padding: 12px 15px;
+      text-align: left;
+    }
+    .ethics-table th {
+      background: rgba(0, 240, 255, 0.05);
+      color: var(--accent);
+    }
+    .status-yes {
+      color: #10b981;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    .status-no {
+      color: #ef4444;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    /* Principles checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+    .checklist li {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+      align-items: flex-start;
+    }
+    .checkbox-icon {
+      font-size: 1.3rem;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .checklist-title {
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+    .checklist-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .prompt-box {
+      font-family: 'JetBrains Mono', monospace;
+      background: #02040a;
+      padding: 12px;
+      border-radius: 6px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 0, 127, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Bài 6: Đạo đức &amp; Trách nhiệm khi sử dụng AI</h1>
+    <div class="badge">Đạo đức AI &amp; Liêm chính Học thuật</div>
+
+    <!-- MỤC TIÊU BÀI TẬP -->
+    <div class="card">
+      <h2>I. Mục tiêu Bài tập</h2>
+      <p>Bài tập hướng đến các mục tiêu học tập cụ thể sau:</p>
+      <ul>
+        <li><strong>Nghiên cứu và phân tích chính sách sử dụng AI</strong> của các trường đại học trong và ngoài nước, từ đó hiểu được xu thế "AI có kiểm soát" đang được áp dụng rộng rãi.</li>
+        <li><strong>Thực hành sử dụng AI có trách nhiệm</strong> trong một nhiệm vụ học tập thực tế: thiết kế prompt, đánh giá đầu ra, chỉnh sửa có chọn lọc và trích dẫn nguồn AI đúng chuẩn.</li>
+        <li><strong>Phân định ranh giới giữa hỗ trợ hợp lệ và gian lận học thuật</strong> khi sử dụng AI, đồng thời xây dựng Bộ nguyên tắc cá nhân về sử dụng AI trách nhiệm.</li>
+      </ul>
+      <div style="text-align: center; margin-top: 15px;">
+        <a href="bai_lam_6.pdf" target="_blank" class="download-btn">
+          📄 Xem / Tải Báo Cáo PDF Gốc (Bài làm 6)
+        </a>
+      </div>
+    </div>
+
+    <!-- MỞ ĐẦU -->
+    <div class="card">
+      <h2>II. Mở đầu &amp; Tóm tắt Quá trình Thực hiện</h2>
+      <p>
+        Trong những năm gần đây, trí tuệ nhân tạo (AI) xuất hiện ngày càng nhiều trong môi trường học tập. Sinh viên có thể sử dụng AI để tìm ý tưởng, giải thích kiến thức, hỗ trợ viết nội dung hoặc tổng hợp thông tin nhanh hơn — điều này giúp việc học trở nên thuận tiện hơn, đặc biệt với những môn cần tìm kiếm nhiều tài liệu.
+      </p>
+      <p>
+        Tuy nhiên, việc lạm dụng AI có thể dẫn đến tình trạng người học mất dần khả năng tư duy độc lập và phụ thuộc thái quá vào công nghệ. Vì vậy, việc sử dụng AI cần được đặt trong khuôn khổ trách nhiệm và ý thức cá nhân rõ ràng.
+      </p>
+      <p>Bài báo cáo này được thực hiện theo 4 bước:</p>
+      <ul>
+        <li><strong>Bước 1:</strong> Nghiên cứu và tổng hợp chính sách sử dụng AI của 4 trường đại học tiêu biểu tại Việt Nam.</li>
+        <li><strong>Bước 2:</strong> Thực hiện nhiệm vụ viết đoạn văn nghị luận với sự hỗ trợ của ChatGPT — ghi lại đầy đủ các prompt đã dùng và cách chỉnh sửa đầu ra.</li>
+        <li><strong>Bước 3:</strong> Phân tích các vấn đề đạo đức, xây dựng bảng so sánh hành vi hợp lệ và hành vi gian lận.</li>
+        <li><strong>Bước 4:</strong> Xây dựng Bộ 4 nguyên tắc cá nhân sử dụng AI có trách nhiệm.</li>
+      </ul>
+    </div>
+
+    <!-- CHÍNH SÁCH CÁC TRƯỜNG -->
+    <div class="card">
+      <h2>III. Nghiên cứu Chính sách sử dụng AI của Trường Đại học</h2>
+      <p>
+        Hiện nay, nhiều trường đại học tại Việt Nam đã bắt đầu cho phép sinh viên sử dụng AI trong học tập với điều kiện phải sử dụng minh bạch và có trách nhiệm. Đa số các trường hiện nay đều lựa chọn hướng <strong>"sử dụng AI có kiểm soát"</strong> thay vì cấm hoàn toàn.
+      </p>
+      
+      <table class="ethics-table">
+        <thead>
+          <tr>
+            <th>Trường Đại học</th>
+            <th>Quan điểm &amp; Chính sách về AI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Đại học FPT</strong></td>
+            <td>Khuyến khích dùng AI hỗ trợ học tập nhưng phải minh bạch và có trách nhiệm học thuật.</td>
+          </tr>
+          <tr>
+            <td><strong>RMIT Việt Nam</strong></td>
+            <td>Cho phép sử dụng AI trong giới hạn môn học quy định, nhấn mạnh tính trung thực.</td>
+          </tr>
+          <tr>
+            <td><strong>Đại học Bách Khoa</strong></td>
+            <td>Nhấn mạnh tính trung thực học thuật và nghiêm cấm sao chép nguyên bản từ AI.</td>
+          </tr>
+          <tr>
+            <td><strong>Đại học Hoa Sen</strong></td>
+            <td>Khuyến khích ứng dụng AI nhưng yêu cầu người học phải kiểm tra độ chính xác của thông tin.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Nhận xét cá nhân về chính sách:</h3>
+      <p>
+        Theo em, hướng tiếp cận "AI có kiểm soát" mà các trường đại học đang áp dụng là phù hợp với thực tiễn hiện nay. Khi AI đã trở thành xu thế không thể đảo ngược, việc cấm đoán hoàn toàn không chỉ thiếu tính khả thi mà còn đẩy sinh viên vào tình trạng sử dụng lén lút thiếu định hướng. Thay vào đó, các quy định về trích dẫn minh bạch và trách nhiệm cá nhân giúp định hướng học tập thông minh, phòng ngừa gian lận và đảm bảo vai trò chủ động của người học.
+      </p>
+    </div>
+
+    <!-- THỰC HIỆN NHIỆM VỤ VỚI AI -->
+    <div class="card">
+      <h2>IV. Thực hiện Nhiệm vụ Học tập với sự hỗ trợ của AI</h2>
+      <p><strong>Nhiệm vụ được chọn:</strong> Viết một đoạn văn nghị luận ngắn về ảnh hưởng của AI đối với học sinh và sinh viên trong quá trình học tập.</p>
+      
+      <h3>1. Các Prompt đã sử dụng để tương tác với AI:</h3>
+      <div class="prompt-box">
+        Prompt 1 (Lập dàn ý):<br>
+        "Hãy đóng vai một chuyên gia giáo dục, lập dàn ý cho đoạn văn nghị luận về ảnh hưởng của AI đối với sinh viên."
+      </div>
+      <div class="prompt-box">
+        Prompt 2 (Triển khai ý chi tiết):<br>
+        "Viết chi tiết đoạn văn về tác động tích cực của AI trong việc cá nhân hóa lộ trình học tập."
+      </div>
+
+      <h3>2. Đánh giá và chỉnh sửa đầu ra từ AI:</h3>
+      <p>
+        Sau khi nhận kết quả từ AI, em không sử dụng nguyên văn mà tiến hành đọc lại và chỉnh sửa có chọn lọc:
+      </p>
+      <ul>
+        <li>Lược bỏ các ý quá dài, sáo rỗng hoặc lặp từ không cần thiết.</li>
+        <li>Điều chỉnh cách diễn đạt để phù hợp với văn phong cá nhân và bối cảnh học tập tại VNU.</li>
+        <li>Kiểm tra lại tính chính xác của các ví dụ thực tế liên quan đến ChatGPT.</li>
+        <li>Viết lại một số câu văn còn khô cứng, khuôn mẫu của AI thành câu văn tự nhiên và mượt mà hơn.</li>
+      </ul>
+
+      <h3>3. Trích dẫn sử dụng AI hợp chuẩn:</h3>
+      <p>
+        Minh chứng cách trích nguồn rõ ràng khi dùng AI để hỗ trợ xây dựng dàn ý và sửa lỗi diễn đạt:
+      </p>
+      <div class="prompt-box" style="color: #10b981; background: rgba(16,185,129,0.05);">
+        OpenAI. (2026). ChatGPT hỗ trợ xây dựng dàn ý và chỉnh sửa nội dung học thuật. Truy cập từ https://chat.openai.com
+      </div>
+    </div>
+
+    <!-- PHÂN TÍCH ĐẠO ĐỨC & GIAN LẬN -->
+    <div class="card">
+      <h2>V. Ranh giới giữa Hỗ trợ &amp; Gian lận học thuật</h2>
+      <p>
+        Để việc ứng dụng AI luôn đi đúng hướng phục vụ việc học, sinh viên cần phân định rõ ràng ranh giới sau:
+      </p>
+      <table class="ethics-table">
+        <thead>
+          <tr>
+            <th>Hành vi sử dụng AI HỢP LỆ (Hỗ trợ học tập)</th>
+            <th>Hành vi GIAN LẬN HỌC THUẬT (Lạm dụng)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="status-yes">✔</span> Dùng AI để <strong>giải thích các khái niệm khó</strong> hoặc gợi mở hướng tiếp cận bài toán.</td>
+            <td><span class="status-no">✘</span> Yêu cầu AI <strong>viết toàn bộ mã nguồn</strong> rồi sao chép nguyên văn nộp bài.</td>
+          </tr>
+          <tr>
+            <td><span class="status-yes">✔</span> Gợi ý dàn bài, <strong>tổng kết tài liệu học thuật</strong>, sửa lỗi chính tả và diễn đạt.</td>
+            <td><span class="status-no">✘</span> Nhờ AI <strong>viết trọn vẹn bài tiểu luận</strong> và nộp dưới danh nghĩa sản phẩm cá nhân.</td>
+          </tr>
+          <tr>
+            <td><span class="status-yes">✔</span> Hỗ trợ <strong>tạo cảm hứng thiết kế</strong>, brainstorm các từ khóa và ý tưởng sáng tạo.</td>
+            <td><span class="status-no">✘</span> Sử dụng AI để <strong>giải bài thi trực tiếp</strong> trong giờ kiểm tra, thi cử.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- BỘ NGUYÊN TẮC CÁ NHÂN -->
+    <div class="card">
+      <h2>VI. Bộ Nguyên tắc Cá nhân sử dụng AI có Trách nhiệm</h2>
+      <p>Em cam kết thực thi nghiêm túc Bộ nguyên tắc tự rèn luyện dưới đây trong suốt quá trình học tập:</p>
+      
+      <ul class="checklist">
+        <li>
+          <span class="checkbox-icon">🛡️</span>
+          <div>
+            <div class="checklist-title">Nguyên tắc 1: Luôn tự kiểm chứng (Verification First)</div>
+            <div class="checklist-desc">Không tin tưởng mù quáng vào thông tin do AI cung cấp. Luôn kiểm tra chéo với giáo trình, sách chuyên khảo và các nguồn học thuật được xuất bản chính thức.</div>
+          </div>
+        </li>
+        <li>
+          <span class="checkbox-icon">⏱️</span>
+          <div>
+            <div class="checklist-title">Nguyên tắc 2: Quy tắc 15 phút độc lập (15-Minute Rule)</div>
+            <div class="checklist-desc">Dành tối thiểu 15 phút tự suy nghĩ và tìm cách giải quyết khó khăn trước khi tìm đến sự hỗ trợ của AI — nhằm duy trì khả năng tư duy độc lập và tính chủ động trong học tập.</div>
+          </div>
+        </li>
+        <li>
+          <span class="checkbox-icon">📝</span>
+          <div>
+            <div class="checklist-title">Nguyên tắc 3: Minh bạch thông tin (Transparency)</div>
+            <div class="checklist-desc">Luôn công khai và trích dẫn rõ ràng nếu bài viết, báo cáo hay sản phẩm học tập có sự đóng góp về ý tưởng hoặc nội dung từ trí tuệ nhân tạo.</div>
+          </div>
+        </li>
+        <li>
+          <span class="checkbox-icon">💻</span>
+          <div>
+            <div class="checklist-title">Nguyên tắc 4: Tự tay thực thi (Hands-on Practice)</div>
+            <div class="checklist-desc">Dù AI có gợi ý cấu trúc hay thuật toán gì, sản phẩm lập trình, thiết kế, báo cáo cuối cùng đều phải do bản thân tự viết, vẽ và thực thi — đảm bảo hiểu sâu và làm chủ kiến thức thật sự.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- LỜI KẾT -->
+    <div class="card">
+      <h2>VII. Lời kết &amp; Cam kết cá nhân</h2>
+      <p>
+        AI giống như một ngọn lửa — có thể thắp sáng con đường tri thức và giúp người học tiến xa hơn, nhưng cũng có thể làm suy giảm khả năng tự học và tư duy nếu bị lạm dụng thiếu kiểm soát. Việc sử dụng AI có trách nhiệm giúp em rèn luyện tính chính trực học thuật, lòng tự trọng trong nghiên cứu và xây dựng nền tảng phát triển bền vững trong môi trường số ngày càng biến động.
+      </p>
+      <p style="font-weight:600; color:var(--primary); text-align:right; margin-top:20px;">
+        Sinh viên thực hiện &amp; cam kết: <br>
+        <span style="color:#fff; font-family:'JetBrains Mono', monospace; font-size:0.95rem;">Trần Ngọc Anh - MSSV: 25021640</span>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

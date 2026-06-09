@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 2: Tìm kiếm &amp; Đánh giá Thông tin Học thuật</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030712;
+      --card: #0b0f19;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --primary: #ff007f;
+      --accent: #00f0ff;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 30px;
+      margin: 0;
+    }
+    .container { max-width: 1000px; margin: 0 auto; }
+    h1 {
+      font-size: 2.2rem; font-weight: 800; color: #fff; margin-bottom: 5px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px;
+      background: rgba(0, 240, 255, 0.1); border: 1px solid var(--accent);
+      border-radius: 99px; color: var(--accent); font-size: 0.8rem; margin-bottom: 25px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; margin-bottom: 25px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    h2 {
+      font-size: 1.4rem; color: #fff; margin-top: 0; margin-bottom: 15px;
+      border-left: 4px solid var(--primary); padding-left: 12px;
+    }
+    p { color: var(--muted); font-size: 1rem; margin-bottom: 15px; }
+    em { color: var(--accent); font-style: normal; }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 15px; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 12px 15px; text-align: left; }
+    th { background: rgba(255, 0, 127, 0.1); color: #fff; font-weight: 600; }
+    tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .code {
+      font-family: monospace; background: #02040a;
+      padding: 2px 6px; border-radius: 4px; color: var(--accent);
+    }
+    .score-badge {
+      padding: 2px 8px; background: #10b981; color: #fff;
+      border-radius: 4px; font-size: 0.8rem; font-weight: 600;
+    }
+    strong { color: #fff; }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 0, 127, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Bài 2: Tìm kiếm &amp; Đánh giá Thông tin Học thuật</h1>
+    <div class="badge">Khai thác &amp; Thẩm định Học thuật</div>
+
+    <!-- MỤC TIÊU BÀI TẬP -->
+    <div class="card">
+      <h2>1. Mục tiêu Bài tập</h2>
+      <p>Bài tập hướng đến các mục tiêu học tập cụ thể sau:</p>
+      <ul>
+        <li><strong>Thành thạo các toán tử tìm kiếm nâng cao</strong> trên Google Scholar và các cơ sở dữ liệu học thuật (IEEE Xplore, arXiv, Scopus) để lọc tài liệu chính xác và hiệu quả.</li>
+        <li><strong>Xây dựng danh mục tài liệu tham khảo chuẩn mực</strong> theo định dạng trích dẫn Harvard với đa dạng loại nguồn: bài báo khoa học, sách chuyên khảo, tài liệu kỹ thuật mở.</li>
+        <li><strong>Đánh giá độ tin cậy của nguồn học thuật</strong> thông qua bộ 5 tiêu chí: Tác giả, Cơ quan xuất bản, Phương pháp, Trích dẫn và Tính cập nhật.</li>
+      </ul>
+      <div style="text-align: center; margin-top: 15px;">
+        <a href="bai_lam_2.pdf" target="_blank" class="download-btn">
+          📄 Xem / Tải Báo Cáo PDF Gốc (Bài làm 2)
+        </a>
+      </div>
+    </div>
+
+    <!-- TÓM TẮT QUÁ TRÌNH THỰC HIỆN -->
+    <div class="card">
+      <h2>2. Chủ đề &amp; Tóm tắt Quá trình Thực hiện</h2>
+      <p><strong>Chủ đề nghiên cứu:</strong> Tối ưu hóa thuật toán Hồi quy Logistic (Logistic Regression) xử lý dữ liệu lớn trong Học máy.</p>
+      <p>Hồi quy logistic là thuật toán nền tảng trong Machine Learning, được ứng dụng rộng rãi trong phân loại email spam, nhận dạng chữ viết tay và dự đoán hành vi người dùng. Khi áp dụng lên tập dữ liệu có số chiều cao (<em>high-dimensional data</em>), mô hình thường đối mặt với thách thức về tốc độ hội tụ chậm và nguy cơ quá khớp (<em>overfitting</em>).</p>
+      <ul>
+        <li><strong>Bước 1 — Xác định phạm vi tìm kiếm:</strong> Xác định từ khóa cốt lõi ("Logistic Regression", "Gradient Descent", "optimization"), nguồn cơ sở dữ liệu mục tiêu và khoảng thời gian xuất bản phù hợp.</li>
+        <li><strong>Bước 2 — Thực hiện tìm kiếm có hệ thống:</strong> Áp dụng các toán tử nâng cao (ngoặc kép, filetype:, author:, dấu trừ) để thu hẹp kết quả về các tài liệu học thuật thực sự liên quan.</li>
+        <li><strong>Bước 3 — Thu thập &amp; Phân loại:</strong> Lựa chọn 13 tài liệu đại diện gồm bài báo khoa học peer-reviewed, sách chuyên khảo và tài liệu kỹ thuật mở từ Kaggle.</li>
+        <li><strong>Bước 4 — Đánh giá &amp; Xếp hạng:</strong> Áp dụng bộ tiêu chí 5 chiều (A-P-M-C-U) để đánh giá và phân loại độ tin cậy của từng nguồn.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. Kỹ thuật Truy vấn Nâng cao</h2>
+      <p>Các toán tử nâng cao được ứng dụng để lọc tài liệu nghiên cứu liên quan đến <em>"Logistic Regression optimization trong dữ liệu lớn"</em>:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Mục tiêu tìm kiếm</th>
+            <th>Cú pháp Truy vấn</th>
+            <th>Mô tả toán tử</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tìm cụm từ chính xác</td>
+            <td><span class="code">"Logistic Regression" "Gradient Descent" optimization</span></td>
+            <td>Ngoặc kép <span class="code">""</span> ép buộc tìm cụm từ chính xác không đảo thứ tự.</td>
+          </tr>
+          <tr>
+            <td>Lọc định dạng báo cáo</td>
+            <td><span class="code">"implicit bias" "logistic regression" filetype:pdf</span></td>
+            <td><span class="code">filetype:pdf</span> chỉ lấy tệp PDF báo cáo khoa học chính thức.</td>
+          </tr>
+          <tr>
+            <td>Tìm theo tác giả uy tín</td>
+            <td><span class="code">author:"Christopher Bishop" logistic regression</span></td>
+            <td><span class="code">author:</span> giới hạn kết quả theo tên tác giả uy tín trong ngành.</td>
+          </tr>
+          <tr>
+            <td>Loại trừ thông tin gây nhiễu</td>
+            <td><span class="code">"Logistic Regression" -tutorial -course -blog</span></td>
+            <td>Dấu trừ <span class="code">-</span> loại bỏ trang hướng dẫn lập trình hoặc bài giảng sơ cấp.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>3. Danh mục Tài liệu Tham khảo (Định dạng Harvard)</h2>
+      <p>Tài liệu được thu thập từ tạp chí khoa học (arXiv, JMLR, IEEE), sách chuyên khảo và nguồn kỹ thuật mở:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Tác giả &amp; Tiêu đề</th>
+            <th>Nguồn / Năm</th>
+            <th>Độ tin cậy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>Bach, F.</strong> — Implicit Bias of GD for Wide Neural Networks with Logistic Loss</td>
+            <td><em>arXiv preprint arXiv:2006</em> (2020)</td>
+            <td><span class="score-badge">RẤT CAO</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>Ji, Z. &amp; Telgarsky, M.</strong> — The Implicit Bias of GD on Nonseparable Data</td>
+            <td><em>COLT Conference, PMLR</em> (2019)</td>
+            <td><span class="score-badge">RẤT CAO</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>Soudry, D. et al.</strong> — The Implicit Bias of GD on Separable Data</td>
+            <td><em>Journal of Machine Learning Research (JMLR)</em> (2018)</td>
+            <td><span class="score-badge">RẤT CAO</span></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><strong>Wang, J. et al.</strong> — Avoiding Communication in Logistic Regression</td>
+            <td><em>IEEE Transactions on Parallel and Distributed Systems</em> (2020)</td>
+            <td><span class="score-badge">CAO</span></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><strong>Bishop, C.M.</strong> — Pattern Recognition and Machine Learning</td>
+            <td><em>Springer</em> (2006)</td>
+            <td><span class="score-badge">CAO (kinh điển)</span></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><strong>Géron, A.</strong> — Hands-On Machine Learning with Scikit-Learn, Keras &amp; TensorFlow</td>
+            <td><em>O'Reilly Media</em> (2019)</td>
+            <td><span class="score-badge">CAO</span></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td><strong>Brownlee, J.</strong> — Logistic Regression Tutorial (Practical Guide)</td>
+            <td><em>Towards Data Science</em> (2021)</td>
+            <td><span class="score-badge" style="background:#f59e0b">TRUNG BÌNH</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>4. Bảng Đánh giá 5 Tiêu chí Độ tin cậy</h2>
+      <p>Đánh giá dựa trên: Tác giả (A) · Cơ quan xuất bản (P) · Phương pháp (M) · Trích dẫn (C) · Tính cập nhật (U). Thang: Thấp / TB / Cao / Rất cao.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Tài liệu</th>
+            <th>A</th><th>P</th><th>M</th><th>C</th><th>U</th>
+            <th>Xếp hạng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bach 2020 (arXiv)</td>
+            <td>Cao</td><td>Rất cao</td><td>Cao</td><td>Cao</td><td>TB</td>
+            <td><span class="score-badge">Rất cao</span></td>
+          </tr>
+          <tr>
+            <td>Ji &amp; Telgarsky 2019 (COLT)</td>
+            <td>Cao</td><td>Rất cao</td><td>Cao</td><td>Cao</td><td>TB</td>
+            <td><span class="score-badge">Rất cao</span></td>
+          </tr>
+          <tr>
+            <td>Soudry et al. 2018 (JMLR)</td>
+            <td>Cao</td><td>Cao</td><td>Cao</td><td>Cao</td><td>TB</td>
+            <td><span class="score-badge">Rất cao</span></td>
+          </tr>
+          <tr>
+            <td>Bishop 2006 (Springer)</td>
+            <td>Rất cao</td><td>Rất cao</td><td>Cao</td><td>Rất cao</td><td>Thấp</td>
+            <td><span class="score-badge">Cao (kinh điển)</span></td>
+          </tr>
+          <tr>
+            <td>Géron 2019 (O'Reilly)</td>
+            <td>Cao</td><td>Cao</td><td>TB</td><td>Cao</td><td>Cao</td>
+            <td><span class="score-badge">Cao</span></td>
+          </tr>
+          <tr>
+            <td>Brownlee 2021 (Blog)</td>
+            <td>TB</td><td>TB</td><td>TB</td><td>TB</td><td>Rất cao</td>
+            <td><span class="score-badge" style="background:#f59e0b">Khá</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- NHẬN XÉT & ĐÁNH GIÁ -->
+    <div class="card">
+      <h2>5. Nhận xét &amp; Đánh giá kết quả</h2>
+      <p>
+        Qua bài thực hành, em nhận thấy kỹ năng sử dụng toán tử tìm kiếm nâng cao có thể rút ngắn đáng kể thời gian lọc tài liệu so với tìm kiếm thông thường. Thay vì duyệt hàng trăm kết quả chung chung, việc kết hợp các toán tử như <em>filetype:pdf</em>, <em>author:</em> và dấu ngoặc kép giúp thu hẹp kết quả về đúng tài liệu học thuật peer-reviewed cần tìm.
+      </p>
+      <p>
+        Bộ tiêu chí đánh giá 5 chiều (A-P-M-C-U) là công cụ hữu ích để phân biệt rõ nguồn tài liệu học thuật đáng tin cậy (như bài báo trên JMLR, IEEE) với các nguồn blog hoặc hướng dẫn thực hành có mức độ kiểm chứng thấp hơn. Đây là kỹ năng thiết yếu trong nghiên cứu khoa học và học tập bậc đại học.
+      </p>
+      <p>
+        <strong>Điểm cần cải thiện:</strong> Cần chú ý hơn đến tính cập nhật (tiêu chí U) của tài liệu — trong lĩnh vực Machine Learning, tài liệu từ 5 năm trở lên có thể đã lỗi thời so với các phương pháp mới nhất.
+      </p>
+    </div>
+
+  </div>
+</body>
+</html>

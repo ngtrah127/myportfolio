@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 1: Quản lý Tệp tin & Thư mục học tập tối ưu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030712;
+      --card: #0b0f19;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --primary: #ff007f;
+      --accent: #00f0ff;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 30px;
+      margin: 0;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 5px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 99px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      margin-bottom: 25px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    h2 {
+      font-size: 1.4rem;
+      color: #fff;
+      margin-top: 0;
+      margin-bottom: 15px;
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+    }
+    p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 15px;
+    }
+    .tree {
+      font-family: 'JetBrains Mono', monospace;
+      background: #02040a;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      color: #10b981;
+    }
+    .rules-list {
+      margin-left: 20px;
+      margin-bottom: 15px;
+    }
+    .rules-list li {
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+    .rules-list strong {
+      color: #fff;
+    }
+    .tip {
+      background: rgba(255, 0, 127, 0.08);
+      border: 1px solid rgba(255, 0, 127, 0.2);
+      padding: 15px;
+      border-radius: 8px;
+      color: #ffd1e3;
+      margin-top: 15px;
+    }
+    .img-preview {
+      width: 100%;
+      max-width: 800px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 0, 127, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Bài 1: Thiết kế Thư mục &amp; Thao tác Tệp tin</h1>
+    <div class="badge">Quản lý Tệp tin &amp; Hệ thống</div>
+
+    <!-- MỤC TIÊU BÀI TẬP -->
+    <div class="card">
+      <h2>1. Mục tiêu Bài tập</h2>
+      <p>
+        Bài tập hướng đến các mục tiêu cụ thể sau:
+      </p>
+      <ul class="rules-list">
+        <li><strong>Xây dựng cây thư mục khoa học:</strong> Thiết kế hệ thống thư mục học tập đa cấp, có logic rõ ràng, dễ tra cứu và dễ mở rộng theo từng học kỳ, môn học.</li>
+        <li><strong>Chuẩn hóa quy tắc đặt tên tệp:</strong> Áp dụng chuẩn snake_case, gắn mã môn học, MSSV và số phiên bản nhằm tránh nhầm lẫn và xung đột dữ liệu.</li>
+        <li><strong>Hình thành thói quen quản lý tài sản số:</strong> Rèn luyện kỷ luật lưu trữ dữ liệu theo tiêu chuẩn của chuyên gia CNTT ngay từ năm học đầu tiên.</li>
+      </ul>
+      <div style="text-align: center; margin-top: 20px;">
+        <a href="bai_lam_1.pdf" target="_blank" class="download-btn">
+          📄 Xem / Tải Báo Cáo PDF Gốc (Bài làm 1)
+        </a>
+      </div>
+    </div>
+
+    <!-- TÓM TẮT QUÁ TRÌNH THỰC HIỆN -->
+    <div class="card">
+      <h2>2. Tóm tắt Quá trình Thực hiện</h2>
+      <p>Bài tập được triển khai theo 3 giai đoạn chính:</p>
+      <ul class="rules-list">
+        <li><strong>Giai đoạn 1 — Phân tích yêu cầu:</strong> Xác định các môn học, loại tài liệu (bài giảng, bài tập, tài liệu tham khảo, hình ảnh minh chứng) cần quản lý trong học kỳ. Từ đó phác thảo cây thư mục 3 cấp phù hợp.</li>
+        <li><strong>Giai đoạn 2 — Thiết kế &amp; Triển khai:</strong> Tạo cấu trúc thư mục thực tế trên máy tính tại ổ D: để tách biệt dữ liệu học tập khỏi thư mục hệ thống. Áp dụng quy tắc đặt tên chuẩn hóa cho từng tệp.</li>
+        <li><strong>Giai đoạn 3 — Kiểm tra &amp; Tài liệu hóa:</strong> Chụp ảnh màn hình minh chứng cây thư mục hoàn chỉnh, ghi lại quy tắc đặt tên và viết báo cáo tổng hợp.</li>
+      </ul>
+      <div class="tip">
+        💡 <strong>Lưu ý quan trọng:</strong> Toàn bộ dữ liệu học tập được đặt tại ổ D: thay vì ổ C: (ổ hệ thống) nhằm bảo toàn dữ liệu khi cần cài lại Windows. Đây là thói quen cơ bản nhưng cực kỳ quan trọng của người làm việc trong lĩnh vực CNTT.
+      </div>
+    </div>
+
+    <!-- MÔ HÌNH CÂY THƯ MỤC -->
+    <div class="card">
+      <h2>3. Mô hình Cây Thư mục Học tập Tối ưu</h2>
+      <p>Sơ đồ cấu trúc thư mục học tập được thiết kế theo 3 cấp rõ ràng: Năm học → Học kỳ → Môn học → Phân loại tài liệu:</p>
+      <pre class="tree">
+📂 D:/DaiHoc_VNU/
+├── 📂 Nam_1/
+│   ├── 📂 HocKy_1/
+│   └── 📂 HocKy_2/
+│       ├── 📂 VNU1001_CongNgheSo_AI/
+│       │   ├── 📂 Lectures/           # Tài liệu bài giảng slide (PDF, PPTX)
+│       │   ├── 📂 Exercises/          # Bài tập cá nhân của 6 bài học
+│       │   │   ├── 📂 Lab1_Files/
+│       │   │   ├── 📂 Lab2_Search/
+│       │   │   └── ...
+│       │   ├── 📂 Project_Group/      # Tài liệu làm việc nhóm chung
+│       │   └── 📂 References/         # Tài liệu nghiên cứu mở rộng, sách tham khảo
+│       └── 📂 INT1004_KTLT/           # Môn Kỹ thuật lập trình
+└── 📂 Nam_2/
+      </pre>
+    </div>
+
+    <!-- ẢNH MINH HỌA -->
+    <div class="card">
+      <h2>4. Ảnh chụp minh chứng Cấu trúc Thư mục thực tế</h2>
+      <p>Hình ảnh minh chứng việc triển khai cây thư mục học tập thực tế trên Windows Explorer theo đúng cấu trúc đã thiết kế:</p>
+      <img src="folder_mockup.png" alt="Ảnh chụp minh chứng cấu trúc thư mục học tập" class="img-preview">
+    </div>
+
+    <!-- BỘ QUY TẮC -->
+    <div class="card">
+      <h2>5. Bộ Quy tắc Đặt tên Tệp Tin Chuyên Nghiệp</h2>
+      <p>Hệ thống quy tắc đặt tên tệp được thiết lập nhằm thay thế các tên tệp tùy tiện (ví dụ: <em>"tailieu.docx"</em>, <em>"baitap_cuoi.pdf"</em>) bằng chuẩn đặt tên có cấu trúc và dễ tra cứu:</p>
+      <ul class="rules-list">
+        <li><strong>Không sử dụng dấu tiếng Việt:</strong> Đảm bảo tệp tương thích với mọi dòng lệnh (terminal, shell script) và hệ thống AI/cloud mà không bị lỗi mã hóa ký tự.</li>
+        <li><strong>Dùng ký tự gạch dưới (_) phân tách:</strong> Chuẩn snake_case giúp phân tách rõ ràng từng thành phần thông tin, dễ đọc và dễ sắp xếp.</li>
+        <li><strong>Cấu trúc chuẩn hóa:</strong> <code>[MãMôn]_[TênBàiTập]_[MSSV]_[HọTên]_[PhiênBản].[Đuôi]</code></li>
+        <li><strong>Ví dụ thực tế:</strong> <code style="font-family:monospace; background:#02040a; padding:3px 6px; border-radius:4px; color:var(--accent);">VNU1001_Lab1_FileManagement_25021640_TranNgocAnh_v1.0.pdf</code></li>
+      </ul>
+    </div>
+
+    <!-- NHẬN XÉT & ĐÁNH GIÁ -->
+    <div class="card">
+      <h2>6. Nhận xét &amp; Đánh giá kết quả</h2>
+      <p>
+        Qua bài thực hành, em nhận thấy rằng việc tổ chức hệ thống thư mục học tập ngay từ đầu học kỳ mang lại hiệu quả đáng kể. Cây thư mục 3 cấp giúp việc tìm kiếm tài liệu nhanh hơn và hạn chế tình trạng lưu tệp trùng lặp hoặc không rõ phiên bản.
+      </p>
+      <p>
+        Bộ quy tắc đặt tên tệp theo chuẩn hóa tuy mất thêm một chút thời gian để áp dụng ban đầu, nhưng về lâu dài giúp quản lý tài liệu chuyên nghiệp và thuận tiện hơn nhiều — đặc biệt khi cần chia sẻ tệp với giảng viên hoặc đồng học.
+      </p>
+      <div class="tip">
+        🎯 <strong>Bài học rút ra:</strong> Kỷ luật trong quản lý dữ liệu là kỹ năng nền tảng của người làm CNTT. Một cấu trúc thư mục tốt không chỉ phục vụ công việc cá nhân mà còn thể hiện tư duy hệ thống — điều mà nhà tuyển dụng công nghệ luôn tìm kiếm.
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

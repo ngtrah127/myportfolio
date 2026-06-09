@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Digital Portfolio | Nhập môn Công nghệ số & AI</title>
+  <meta name="description" content="Digital Portfolio học tập môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo — Tích hợp 6 bài tập lớn chất lượng cao." />
+  <meta name="theme-color" content="#ff007f" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Digital Portfolio | Công nghệ số & AI" />
+  <meta property="og:description" content="Hồ sơ năng lực số tích hợp kết quả các bài tập học tập môn Nhập môn Công nghệ số và AI." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Favicon emoji -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+
+  <!-- Style Sheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+
+<body>
+
+  <!-- Premium Ambient Orbs Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb"></div>
+    <div class="ambient-orb"></div>
+    <div class="ambient-orb"></div>
+  </div>
+
+  <!-- Noise Overlay for premium organic feel -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Customized Magnet Cursor Dot & Ring -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" role="navigation" aria-label="Điều hướng chính">
+    <a href="#home" class="nav-logo" id="navLogo">IT Portfolio</a>
+
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" id="navToggle">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active" id="nav-home">Trang chủ</a></li>
+      <li><a href="#projects" class="nav-link" id="nav-projects">Bài tập Quá trình</a></li>
+      <li><a href="#summary" class="nav-link" id="nav-summary">Tổng kết môn học</a></li>
+    </ul>
+  </nav>
+
+  <!-- SPA Target Shell -->
+  <main id="app" class="page-container" role="main">
+    <div style="display:flex;align-items:center;justify-content:center;min-height:80vh;">
+      <div style="text-align:center;color:#ff007f;font-family:'Space Grotesk',sans-serif;">
+        <div style="font-size:3rem;margin-bottom:1rem;animation:pulse 1.5s infinite;">🎓</div>
+        <div style="font-weight: 500; letter-spacing: 1px;">ĐANG TẢI HỆ THỐNG PORTFOLIO...</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- High-end Modal for displaying exercises in iframe, html or external links -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Bài tập</h2>
+        <button class="modal-close" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="js/projects.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

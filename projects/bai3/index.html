@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 3: Viết Prompt hiệu quả cho các tác vụ học tập</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030712; --card: #0b0f19; --text: #f3f4f6;
+      --muted: #9ca3af; --primary: #ff007f; --accent: #00f0ff;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 30px; margin: 0; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    h1 {
+      font-size: 2.2rem; font-weight: 800; color: #fff; margin-bottom: 5px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px;
+      background: rgba(0, 240, 255, 0.1); border: 1px solid var(--accent);
+      border-radius: 99px; color: var(--accent); font-size: 0.8rem; margin-bottom: 25px;
+    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+    h2 { font-size: 1.4rem; color: #fff; margin-top: 0; margin-bottom: 15px; border-left: 4px solid var(--primary); padding-left: 12px; }
+    h3 { font-size: 1.1rem; color: #fff; margin-top: 0; margin-bottom: 10px; }
+    p { color: var(--muted); font-size: 1rem; margin-bottom: 15px; }
+    strong { color: #fff; }
+    .comparison-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 15px; }
+    @media (max-width: 700px) { .comparison-grid { grid-template-columns: 1fr; } }
+    .comp-block { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 8px; padding: 15px; }
+    .comp-block.basic { border-left: 4px solid #ef4444; }
+    .comp-block.improved { border-left: 4px solid #f59e0b; }
+    .comp-block.advanced { border-left: 4px solid #10b981; }
+    .code-box {
+      font-family: 'JetBrains Mono', monospace; background: #02040a;
+      padding: 12px; border-radius: 6px; color: #cbd5e1; font-size: 0.82rem;
+      border: 1px solid var(--border); white-space: pre-wrap;
+    }
+    .ai-output {
+      margin-top: 10px; background: rgba(255,255,255,0.04);
+      padding: 10px; border-radius: 6px; border-left: 3px dashed var(--muted);
+      font-size: 0.88rem; color: var(--muted);
+    }
+    .task-badge {
+      display: inline-block; background: rgba(255,0,127,0.12);
+      border: 1px solid rgba(255,0,127,0.3); color: var(--primary);
+      font-size: 0.75rem; padding: 3px 10px; border-radius: 99px; margin-bottom: 12px;
+    }
+    ul li { color: var(--muted); margin-bottom: 6px; }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 0, 127, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Bài 3: Viết Prompt hiệu quả cho các tác vụ học tập</h1>
+    <div class="badge">Prompt Engineering &amp; AI tạo sinh</div>
+
+    <div class="card">
+      <h2>1. Mục tiêu Bài tập</h2>
+      <p>Bài tập hướng đến các mục tiêu học tập cụ thể sau:</p>
+      <ul>
+        <li><strong>Hiểu vai trò của cấu trúc prompt</strong> đối với chất lượng đầu ra của các Mô hình ngôn ngữ lớn (LLMs) như ChatGPT, Gemini.</li>
+        <li><strong>Thiết kế prompt 3 cấp độ</u> (Cơ bản → Cải tiến → Nâng cao) cho 3 tác vụ học tập: Tóm tắt tài liệu, Giải thích khái niệm, Tạo câu hỏi ôn tập.</li>
+        <li><strong>So sánh đầu ra của từng cấp độ prompt</strong> và rút ra bài học về các yếu tố cấu thành một prompt hiệu quả.</li>
+      </ul>
+      <div style="text-align: center; margin-top: 15px;">
+        <a href="bai_lam_3.pdf" target="_blank" class="download-btn">
+          📄 Xem / Tải Báo Cáo PDF Gốc (Bài làm 3)
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Tóm tắt Quá trình Thực hiện</h2>
+      <p>Trong kỷ nguyên AI tạo sinh, khả năng tương tác hiệu quả với các Mô hình ngôn ngữ lớn (LLMs) phụ thuộc hoàn toàn vào cách thiết kế câu lệnh đầu vào. Bài thực hành bao gồm <strong>3 tác vụ học tập</strong>, mỗi tác vụ so sánh 3 cấp độ prompt tăng dần về độ phức tạp và hiệu quả:</p>
+      <ul>
+        <li><strong>Prompt Cơ bản:</strong> Viết ngắn gọn, không có ràng buộc cụ thể về định dạng hay ngữ cảnh. Kết quả thường là câu trả lời chung chung, tản mạn.</li>
+        <li><strong>Prompt Cải tiến:</strong> Bổ sung cấu trúc yêu cầu rõ ràng, xác định đối tượng người đọc và định dạng đầu ra. Kết quả có cấu trúc rõ hơn, có thể sử dụng trực tiếp.</li>
+        <li><strong>Prompt Nâng cao:</strong> Giao vai trò (role) cho AI, đặt ràng buộc chi tiết và yêu cầu nhiều bước xử lý. Kết quả phân tầng, kích thích tư duy phản biện đủ để phục vụ mục đích học tập sâu.</li>
+      </ul>
+    </div>
+
+    <!-- TÁC VỤ 1 -->
+    <div class="card">
+      <h2>2. Tác vụ 1: Tóm tắt tài liệu học thuật</h2>
+      <p><strong>Nguồn tài liệu:</strong> Bài viết về Định luật Entropy — tại sao đây là định luật đáng sợ nhất vũ trụ (genk.vn)</p>
+      <div class="comparison-grid">
+        <div class="comp-block basic">
+          <div class="task-badge">❌ Cơ bản</div>
+          <div class="code-box">Tóm tắt nội dung chính của tài liệu sau</div>
+          <div class="ai-output"><strong>Kết quả:</strong> Tóm tắt chung chung, không có cấu trúc rõ ràng, thiếu trọng tâm học thuật.</div>
+        </div>
+        <div class="comp-block improved">
+          <div class="task-badge">⚡ Cải tiến</div>
+          <div class="code-box">Hãy tóm tắt bài đọc sau thành 3 đoạn ngắn, nêu rõ:
+● Mục tiêu nghiên cứu
+● Phương pháp chính
+● Kết luận hoặc phát hiện quan trọng.
+Giữ ngôn ngữ học thuật, dễ hiểu với sinh viên.</div>
+          <div class="ai-output"><strong>Kết quả:</strong> Tóm tắt có cấu trúc 3 phần rõ ràng, đúng yêu cầu học thuật.</div>
+        </div>
+        <div class="comp-block advanced">
+          <div class="task-badge">✅ Nâng cao</div>
+          <div class="code-box">Bạn là giảng viên đại học chuyên về kỹ năng đọc hiểu học thuật.
+Hãy tóm tắt bài đọc dưới đây theo 3 bước:
+1. Xác định luận điểm trung tâm và các bằng chứng chính.
+2. Chuyển nội dung thành bản tóm tắt 150 từ, ngắn gọn, chính xác.
+3. Đưa ra 2 câu hỏi phản tư giúp sinh viên suy nghĩ sâu hơn.</div>
+          <div class="ai-output"><strong>Kết quả:</strong> Tóm tắt học thuật xuất sắc kèm 2 câu hỏi kích thích tư duy phản biện.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TÁC VỤ 2 -->
+    <div class="card">
+      <h2>3. Tác vụ 2: Giải thích khái niệm phức tạp — "Entropy"</h2>
+      <div class="comparison-grid">
+        <div class="comp-block basic">
+          <div class="task-badge">❌ Cơ bản</div>
+          <div class="code-box">Giải thích khái niệm "entropy" trong vật lý.</div>
+          <div class="ai-output"><strong>Kết quả:</strong> Định nghĩa kỹ thuật khô khan, thiếu ví dụ thực tế, khó tiếp cận với sinh viên năm nhất.</div>
+        </div>
+        <div class="comp-block improved">
+          <div class="task-badge">⚡ Cải tiến</div>
+          <div class="code-box">Giải thích khái niệm entropy trong vật lý theo cách đơn giản, dễ hiểu cho sinh viên năm nhất. Hãy bao gồm ví dụ minh họa thực tế và so sánh với khái niệm "trật tự" trong đời sống hàng ngày.</div>
+          <div class="ai-output"><strong>Kết quả:</strong> Giải thích rõ ràng, có ví dụ ly nước đá tan chảy, dễ hình dung.</div>
+        </div>
+        <div class="comp-block advanced">
+          <div class="task-badge">✅ Nâng cao</div>
+          <div class="code-box">Đóng vai giảng viên vật lý đang giảng cho sinh viên chưa học nhiệt động lực học.
+Hãy:
+1. Giải thích "entropy" bằng ngôn ngữ đời thường.
+2. Cung cấp ví dụ so sánh (như ly nước đá tan chảy).
+3. Giải thích lại bằng định nghĩa vật lý chính xác.
+4. Kết thúc bằng câu hỏi gợi mở: "Điều này gợi cho bạn điều gì về sự tiến hóa tự nhiên?"</div>
+          <div class="ai-output"><strong>Kết quả:</strong> Trả lời phân tầng 4 bước, vừa thực tiễn vừa học thuật, đặt câu hỏi kích thích tư duy sâu.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TÁC VỤ 3 -->
+    <div class="card">
+      <h2>4. Tác vụ 3: Tạo bộ câu hỏi ôn tập — Cách mạng Công nghiệp</h2>
+      <div class="comparison-grid">
+        <div class="comp-block basic">
+          <div class="task-badge">❌ Cơ bản</div>
+          <div class="code-box">Tạo 5 câu hỏi ôn tập về chủ đề Cách mạng công nghiệp.</div>
+          <div class="ai-output"><strong>Kết quả:</strong> 5 câu hỏi đều là câu hỏi nhớ thuộc lòng, không có đáp án hay phân tầng tư duy.</div>
+        </div>
+        <div class="comp-block improved">
+          <div class="task-badge">⚡ Cải tiến</div>
+          <div class="code-box">Soạn 5 câu hỏi ôn tập cho học sinh THPT về Cách mạng công nghiệp lần thứ nhất, bao gồm:
+● 2 câu trắc nghiệm,
+● 2 câu tự luận ngắn,
+● 1 câu mở để thảo luận.
+Ghi rõ đáp án hoặc gợi ý trả lời.</div>
+          <div class="ai-output"><strong>Kết quả:</strong> Bộ câu hỏi đa dạng thể loại, đủ đáp án, phù hợp ôn thi.</div>
+        </div>
+        <div class="comp-block advanced">
+          <div class="task-badge">✅ Nâng cao</div>
+          <div class="code-box">Bạn là giáo viên lịch sử đang soạn bài ôn tập cho lớp 11.
+Hãy tạo bộ 7 câu hỏi đa dạng về Cách mạng công nghiệp lần thứ nhất, gồm:
+1. 2 câu kiểm tra kiến thức cơ bản
+2. 2 câu phân tích nguyên nhân – hệ quả
+3. 2 câu liên hệ thực tiễn hiện nay
+4. 1 câu phản tư (học sinh nêu quan điểm cá nhân)
+Đưa ra đáp án mẫu và gợi ý mức độ tư duy Bloom.</div>
+          <div class="ai-output"><strong>Kết quả:</strong> Bộ 7 câu phân tầng theo khung Bloom, kèm đáp án mẫu và gợi ý tư duy — cực kỳ hoàn chỉnh cho việc ôn tập học thuật.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>6. Kết luận &amp; Nhận xét Đánh giá</h2>
+      <ul>
+        <li><strong style="color:var(--accent)">Prompt Cơ bản:</strong> Tốc độ giao tiếp nhanh nhưng đầu ra thường chung chung, thiếu cấu trúc rõ ràng, cần chiu hình sử lại nhiều.</li>
+        <li><strong style="color:var(--accent)">Prompt Cải tiến:</strong> Việc xác định rõ cấu trúc yêu cầu và đối tượng giúp AI trả lời có trọng tâm, ít sai lệch hơn và có thể sử dụng ngay không cần biên tập nhiều.</li>
+        <li><strong style="color:var(--accent)">Prompt Nâng cao:</strong> Giao vai trò + ràng buộc chi tiết giúp AI phản hồi phân tầng, kích thích tư duy phản biện mạnh mẽ nhất — phù hợp cho các tác vụ học tập đòi hỏi độ sâu và chất lượng cao.</li>
+        <li><strong style="color:var(--primary)">Kết luận:</strong> Đầu tư 2–3 phút thiết kế prompt nâng cao giúp tiết kiệm đáng kể thời gian biên tập và nâng cao rõ rệt giá trị học thuật của kết quả AI.</li>
+        <li><strong style="color:var(--muted)">Hạn chế cần lưu ý:</strong> Dù prompt được thiết kế tốt, người dùng vẫn cần kiểm tra tính chính xác của thông tin AI cung cấp trước khi sử dụng chính thức trong bài tập học thuật.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

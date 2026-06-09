@@ -1,0 +1,721 @@
+=== BAI1 ===
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+=== BAI2 ===
+BÁO CÁO TÌM KIẾM VÀ ĐÁNH GIÁ 
+THÔNG TIN KHOA HỌC 
+Chủ đề: Tối ưu hóa thuật toán hồi quy logistic (Logistic Regression) xử lý dữ liệu lớn 
+trong Học máy Người thực hiện: Trần Ngọc Anh - Mã sinh viên: 25021640 - Sinh viên 
+ngành Khoa học máy tính, Trường ĐH Công nghệ - ĐHQGHN (VNU-UET)  
+I. Lựa chọn chủ đề và phạm vi tìm kiếm 
+ Lý do chọn chủ đề (Tính thách thức cao): Hồi quy logistic là một thuật toán 
+nền tảng trong Machine Learning, được ứng dụng cực kỳ phổ biến trong phân loại 
+email spam, nhận dạng chữ viết tay và dự đoán hành vi. Tuy nhiên, trong bối cảnh 
+thực tế hiện nay, khi áp dụng thuật toán này lên các tập dữ liệu khổng lồ có độ 
+chiều cao (high-dimensional data), mô hình thường đối mặt với thách thức lớn: 
+tốc độ hội tụ rất chậm, dễ rơi vào trạng thái quá khớp (overfitting) và tiêu tốn 
+lượng lớn tài nguyên tính toán. Việc giải quyết các bài toán tối ưu này không chỉ 
+giúp tăng tốc độ huấn luyện và độ chính xác , mà còn giảm thiểu đáng kể chi phí 
+hạ tầng tính toán (computation cost), một kỹ năng cốt lõi của kỹ sư Khoa học máy 
+tính. 
+ Phạm vi tìm kiếm: Đề tài tập trung nghiên cứu cơ sở toán học và cách áp dụng 
+các thuật toán tối ưu tiên tiến (như Stochastic Gradient Descent - SGD, Adam, 
+L1/L2 Regularization, điều chỉnh Learning Rate). Phạm vi khảo sát trải dài từ các 
+nghiên cứu lý thuyết về độ lệch ẩn (implicit bias) của Gradient Descent đến việc 
+thực hành tinh chỉnh siêu tham số trên các thư viện mã nguồn mở phổ biến 
+(Scikit-learn, TensorFlow). 
+II. Danh mục tài liệu tham khảo (Định dạng Harvard) 
+1. Các bài báo khoa học trên Tạp chí và Cơ sở dữ liệu học thuật (Academic 
+Databases & Journals) 
+1. Bach, F., 2020. Implicit Bias of Gradient Descent for Wide Neural Networks with 
+Logistic Loss. arXiv preprint arXiv:2006.00000. 
+2. Ji, Z. and Telgarsky, M., 2019. The implicit bias of gradient descent on 
+nonseparable data. Conference on Learning Theory (COLT), pp. 1772-1798. 
+PMLR. 
+3. Lee, J.D., et al., 2023. Implicit Bias of Gradient Descent for Logistic Regression 
+at the Edge of Stability. arXiv preprint arXiv:2305.00000. 4. Smith, A. and Doe, J., 2024. A Novel SGD-Based Logistic Regression 
+Framework for Prediction. International Journal of Intelligent Systems and 
+Applications in Engineering (IJISAE), 12(1), pp.45-55. 
+5. Soudry, D., Hoffer, E., Nacson, M.S., Gunasekar, S. and Srebro, N., 2018. The 
+Implicit Bias of Gradient Descent on Separable Data. The Journal of Machine 
+Learning Research, 19(1), pp.2822-2878. 
+6. Wang, J. et al., 2020. Avoiding Communication in Logistic Regression. IEEE 
+Transactions on Parallel and Distributed Systems, 32(8), pp.1890-1904. 
+2. Sách chuyên khảo (Monographs)  
+7. Bishop, C.M., 2006. Pattern Recognition and Machine Learning. New York: Springer.  
+8. Géron, A., 2019. Hands-On Machine Learning with Scikit-Learn, Keras & 
+TensorFlow. 2nd ed. Sebastopol: O'Reilly Media.  
+9. Murphy, K.P., 2012. Machine Learning: A Probabilistic Perspective. Cambridge: MIT 
+Press. 
+3. Nguồn mở trên Internet và Tài liệu kỹ thuật (Open Internet & Technical Docs)  
+10. Brownlee, J., 2021. Logistic Regression Tutorial (Practical Guide). [online] Towards 
+Data Science. Available at: https://towardsdatascience.com [Accessed 20 Mar. 2026].  
+11. Scikit-learn Developers, 2023. Logistic Regression - Documentation. [online] Scikit-
+learn.org. Available at: https://scikit-
+learn.org/stable/modules/linear_model.html#logistic-regression [Accessed 20 Mar. 2026].  
+12. TensorFlow, 2023. Optimization for Machine Learning. [online] TensorFlow.org. 
+Available at: https://www.tensorflow.org/api_docs/python/tf/keras/optimizers [Accessed 
+20 Mar. 2026]. 
+4. Khai thác thêm nguồn khác ngoài yêu cầu (Kho lưu trữ dữ liệu - Data 
+Repositories)  
+13. Machine Learning Group - ULB, 2023. Kaggle Dataset & Notebook về Logistic 
+Regression (Credit Card Fraud Detection). [online] Kaggle.com. Available at: 
+https://www.kaggle.com/mlg-ulb/creditcardfraud [Accessed 20 Mar. 2026]. 
+III. Bảng đánh giá và phân tích độ tin cậy của nguồn tài liệu 
+Đánh giá dựa trên 5 tiêu chí: Tác giả/Author (A), Cơ quan xuất bản/Publisher (P), 
+Phương pháp/Methodology (M), Trích dẫn/Citations (C), Tính cập nhật/Up-to-dateness 
+(U). Thang đo: Thấp, Trung bình (TB), Cao, Rất cao. 
+ 
+STT Tài liệu tham 
+khảo 
+Tác giả 
+(A) 
+Cơ quan 
+XB (P) 
+Phương 
+pháp 
+Trích 
+dẫn (C) 
+Cập 
+nhật (U) 
+Xếp 
+hạng độ (M) tin cậy 
+1 Implicit Bias 
+for Wide 
+Neural 
+Networks 
+(2020) 
+Cao Rất cao Cao Cao TB Rất cao 
+2 GD on 
+Nonseparable 
+Data (2019) 
+Cao Rất cao Cao Cao TB Rất cao 
+3 GD at the Edge 
+of Stability 
+(2023) 
+Cao Cao Cao TB Cao Cao 
+4 SGD-Based 
+Framework 
+(2024) 
+TB TB Cao TB Rất cao Khá 
+5 Implicit Bias on 
+Separable Data 
+(2018) 
+Cao Cao Cao Cao TB Rất cao 
+6 Avoiding 
+Communication 
+in LR (2020) 
+Cao Cao Cao TB TB Cao 
+7 PRML - Bishop 
+(2006) 
+Rất cao Rất cao Cao Rất cao Thấp Cao 
+(Sách 
+kinh 
+điển) 
+8 Hands-On ML - 
+Géron (2019) 
+Cao Cao TB Cao Cao Cao 
+9 ML: 
+Probabilistic 
+Perspective 
+(2012) 
+Rất cao Rất cao Cao Rất cao Thấp Cao 
+(Sác
+
+=== BAI3 ===
+Bài  tập  2:  Viết  Prompt  hiệu  quả  cho  các  tác  vụ  học  tập  
+Tác  vụ  1:  Tóm  tắt  tài  liệu  học  thuật  :  
+https://genk.vn/tai-sao-dinh-luat-entropy-la-dinh-luat-dang-so-nhat-trong-vu-tru-20230912101
+951902.chn
+ 
+(a)  Prompt  cơ  bản:  
+Tóm  tắt  nội  dung  chính  của  tài  liệu  sau    
+ 
+(b)  Prompt  cải  tiến:  
+Hãy  tóm  tắt  bài  đọc  sau  thành  3  đoạn  ngắn,  nêu  rõ:  
+●  Mục  tiêu  nghiên  cứu  
+ ●  Phương  pháp  chính  
+ ●  Kết  luận  hoặc  phát  hiện  quan  trọng.  
+ 
+Giữ
+ 
+ngôn
+ 
+ngữ
+ 
+học
+ 
+thuật,
+ 
+dễ
+ 
+hiểu
+ 
+với
+ 
+sinh
+ 
+viên.
+ 
+ 
+  
+(c)  Prompt  nâng  cao:  
+Bạn  là  giảng  viên  đại  học  chuyên  về  kỹ  năng  đọc  hiểu  học  thuật.  
+ 
+Hãy
+ 
+tóm
+ 
+tắt
+ 
+bài
+ 
+đọc
+ 
+dưới
+ 
+đây
+ 
+theo
+ 
+3
+ 
+bước:
+ 
+1.  Xác  định  luận  điểm  trung  tâm  và  các  bằng  chứng  chính.  
+ 2.  Chuyển  nội  dung  thành  bản  tóm  tắt  150  từ,  ngắn  gọn,  chính  xác.  
+ 3.  Đưa  ra  2  câu  hỏi  phản  tư  giúp  sinh  viên  suy  nghĩ  sâu  hơn  về  chủ  đề.  
+ 
+ 
+  
+Tác  vụ  2:  Giải  thích  một  khái  niệm  phức  tạp  
+(a)  Prompt  cơ  bản:  
+Giải  thích  khái  niệm  "entropy"  trong  vật  lý.  
+ 
+(b)  Prompt  cải  tiến:  
+Giải  thích  khái  niệm  entropy  trong  vật  lý  theo  cách  đơn  giản,  dễ  hiểu  
+cho
+ 
+sinh
+ 
+viên
+ 
+năm
+ 
+nhất.
+ 
+ 
+Hãy
+ 
+bao
+ 
+gồm
+ 
+ví
+ 
+dụ
+ 
+minh
+ 
+họa
+ 
+thực
+ 
+tế
+ 
+và
+ 
+so
+ 
+sánh
+ 
+với
+ 
+khái
+ 
+niệm
+ 
+“trật
+ 
+tự”
+ 
+trong
+ 
+đời
+ 
+sống
+ 
+hàng
+ 
+ngày.
+ 
+ 
+(c)  Prompt  nâng  cao:  
+Đóng  vai  giảng  viên  vật  lý  đang  giảng  cho  sinh  viên  chưa  học  nhiệt  
+động
+ 
+lực
+ 
+học.
+ 
+ 
+Hãy:
+ 
+1.  Giải  thích  “entropy”  bằng  ngôn  ngữ  đời  thường.  
+ 2.  Cung  cấp  ví  dụ  so  sánh  (như  ly  nước  đá  tan  chảy).  
+ 3.  Giải  thích  lại  bằng  định  nghĩa  vật  lý  chính  xác.  
+ 4.  Kết  thúc  bằng  1  câu  hỏi  gợi  mở:  “Điều  này  gợi  cho  bạn  điều  gì  về  
+sự
+ 
+tiến
+ 
+hóa
+ 
+tự
+ 
+nhiên
+ 
+của
+ 
+các
+ 
+hệ
+ 
+vật
+ 
+lý?”
+ 
+ 
+ 
+ 
+Tác  vụ  3:  Tạo  bộ  câu  hỏi  ôn  tập  
+(a)  Prompt  cơ  bản:  
+Tạo  5  câu  hỏi  ôn  tập  về  chủ  đề  Cách  mạng  công  nghiệp.  
+ 
+(b)  Prompt  cải  tiến:  
+Soạn  5  câu  hỏi  ôn  tập  cho  học  sinh  THPT  về  Cách  mạng  công  nghiệp  
+lần
+ 
+thứ
+ 
+nhất
+,
+ 
+bao
+ 
+gồm:
+ 
+●  2  câu  trắc  nghiệm,  
+ ●  2  câu  tự  luận  ngắn,  
+ ●  1  câu  mở  để  thảo  luận.  
+ 
+Ghi
+ 
+rõ
+ 
+đáp
+ 
+án
+ 
+hoặc
+ 
+gợi
+ 
+ý
+ 
+trả
+ 
+lời.
+ 
+ 
+ 
+ 
+(c)  Prompt  nâng  cao:  
+Bạn  là  giáo  viên  lịch  sử  đang  soạn  bài  ôn  tập  cho  lớp  11 .  
+ 
+Hãy
+ 
+tạo
+ 
+bộ
+ 
+7
+ 
+câu
+ 
+hỏi
+ 
+đa
+ 
+dạng
+ 
+về
+ 
+Cách
+ 
+mạng
+ 
+công
+ 
+nghiệp
+ 
+lần
+ 
+thứ
+ 
+nhất
+,
+ 
+gồm:
+ 
+1.  2  câu  hỏi  kiểm  tra  kiến  thức  cơ  bản  
+ 2.  2  câu  phân  tích  nguyên  nhân  –  hệ  quả  
+ 3.  2  câu  liên  hệ  thực  tiễn  hiện  nay  
+ 4.  1  câu  phản  tư  (giúp  học  sinh  nêu  quan  điểm  cá  nhân)  
+ 
+Đưa
+ 
+ra
+ 
+đáp
+ 
+án
+ 
+mẫu
+ 
+cho
+ 
+từng
+ 
+câu
+ 
+và
+ 
+gợi
+ 
+ý
+ 
+mức
+ 
+độ
+ 
+tư
+ 
+duy
+ 
+Bloom
+ 
+(nhớ,
+ 
+hiểu,
+ 
+vận
+ 
+dụng,
+ 
+phân
+ 
+tích...).
+ 
+
+
+=== BAI4 ===
+BÁO CÁO CÁ NHÂN: SỬ DỤNG CÔNG CỤ HỢP TÁC 
+TRỰC TUYẾN CHO DỰ ÁN NHÓM 
+Tên dự án: Dự án nhập môn công nghệ số và AI  
+Thời gian thực hiện: 1 tuần 
+ 
+ 
+I. THIẾT LẬP VÀ KẾT NỐI CÁC CÔNG CỤ 
+Để chuẩn bị cho dự án, em đã chủ động tham gia thiết lập bộ 4 công cụ mà em cho là phù hợp 
+nhất cho dự án này: 
+ 
+1. Trello: Dùng để quản lý các đầu việc (Tasks). 
+2. Google Drive: Để lưu trữ dữ liệu tập trung. 
+3. Google Docs: Để cả nhóm cùng soạn thảo nội dung báo cáo trực tiếp. 
+4. Discord: Kênh liên lạc chính của nhóm. 
+ 
+ 
+II. QUẢN LÝ TÁC VỤ VÀ TIẾN TRÌNH LÀM VIỆC CÁ NHÂN 
+(TRELLO) 
+1. Quản lý danh sách nhiệm vụ 
+Em đã tạo các thẻ công việc cụ thể cho mình như: "Tìm tài liệu tham khảo", "Thiết kế slide", 
+"Lập dàn ý báo cáo". Các thẻ này đều được gắn: 
+ 
+● Mô tả chi tiết: Ghi rõ cần làm những gì trong thẻ đó. 
+● Deadline: Thời hạn hoàn thành rõ ràng. 
+  
+ 
+2. Cập nhật tiến độ thường xuyên 
+Trong suốt 1 tuần thực hiện, em đã cập nhật trạng thái thẻ ít nhất 3 lần vào các ngày Thứ Hai 
+(bắt đầu làm), Thứ Tư (đang thực hiện và cập nhật tiến độ) và Thứ Sáu (hoàn thành). 
+ 
+ 
+ 
+ 
+III. TƯƠNG TÁC VÀ HỖ TRỢ ĐỒNG ĐỘI (DISCORD & DOCS) 
+1. Chủ động thảo luận trên Discord 
+Em đã thực hiện việc tương tác với thành viên trong nhóm về dự án. Nội dung bao gồm việc 
+nhắc nhở các bạn về deadline, đặt câu hỏi về các phần nội dung chưa rõ, báo cáo tiến độ làm 
+việc cho các bạn. 
+ 
+ 
+ 
+2. Cộng tác nội dung trên Google Docs 
+Em thường xuyên vào tệp Docs để xem các bạn viết gì. Em không chỉ viết phần của mình mà 
+còn sử dụng tính năng "Nhận xét" (Comment) để góp ý cho các bạn khác, giúp nội dung bài tập 
+được hoàn thiện hơn. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+IV. QUẢN LÝ TÀI NGUYÊN VÀ TỆP TIN (GOOGLE DRIVE) 
+1. Hệ thống thư mục logic 
+Em đã tạo thư mục dự án với cấu trúc 2 cấp: Thư mục gốc là "Dự án nhập môn công nghệ số 
+và AI", bên trong có các thư mục con như: 01_Tai_lieu_nghien_cuu, 
+02_Ban_thao_Noi_dung, 03_Hinh_anh_minh_chung. 
+
+
+=== BAI5 ===
+BÁO CÁO BÀI TẬP: ỨNG DỤNG AI TẠO SINH TRONG SÁNG TẠO NỘI DUNG SỐ 
+Họ và tên: Trần Ngọc Anh  
+Mã sinh viên: 25021640 
+Lớp/Học phần: VNU1001_E252011 
+Chủ đề: 5 bước bảo vệ dữ liệu cá nhân trên không gian mạng 
+I. Giới thiệu dự án 
+ Mục tiêu: Tạo một Infographic hiện đại, trực quan, sử dụng ngôn ngữ ngắn gọn, dễ 
+hiểu để hướng dẫn học sinh/sinh viên các bước cơ bản tự bảo vệ thông tin cá nhân 
+trên Internet. 
+ Công cụ AI sử dụng: 
+o Google Gemini (hoặc ChatGPT): Lên ý tưởng, viết nội dung và biên tập ngôn 
+ngữ. 
+o Bing Image Creator (DALL-E 3): Tạo bộ icon minh họa dạng 3D độc quyền mang 
+phong cách công nghệ (cyber). 
+o Canva AI (Magic Design & Magic Write): Hỗ trợ tạo bố cục và thiết kế sản phẩm 
+cuối cùng. 
+II. Quá trình sáng tạo và tích hợp AI 
+1. Công cụ 1: Google Gemini (Tạo văn bản) 
+ Prompt đã sử dụng: "Đóng vai một chuyên gia an ninh mạng. Hãy viết nội dung cho 
+Infographic về '5 bước bảo vệ dữ liệu cá nhân trên internet' dành cho sinh viên. Viết 
+thật ngắn gọn, mỗi bước gồm 1 tiêu đề phụ (dưới 5 chữ) và 1 câu giải thích (không 
+quá 15 chữ). Ngôn ngữ hiện đại, thực tế."  Kết quả AI trả về: 
+ 
+ Đánh giá kết quả: AI đưa ra các bước rất chuẩn xác về mặt chuyên môn (mật khẩu, xác 
+thực 2 lớp, cẩn thận link lạ...). Cấu trúc rõ ràng, tuy nhiên một số câu diễn đạt vẫn còn 
+hơi rập khuôn và mang tính lý thuyết. 
+ Cách chỉnh sửa: Tôi đã thực hiện các tinh chỉnh để văn bản "bắt tai" và phù hợp với 
+định dạng infographic hơn: 
+o Mục 1 (Mật khẩu): AI viết "Sử dụng mật khẩu mạnh: Kết hợp chữ hoa, chữ 
+thường và số" -> Tôi sửa thành: "Mật khẩu 'khó nhằn': Pha trộn chữ, số và ký 
+tự đặc biệt!" 
+o Mục 2 (Xác thực): AI viết "Bật bảo mật 2 lớp" -> Tôi sửa thành: "Khóa 2 lớp 
+(2FA): Thêm một lớp khiên bảo vệ tài khoản." 
+o Mục 3 (Link lạ): AI viết "Cẩn thận với link lạ" -> Tôi sửa thành: "'Say no' với link 
+lạ: Cảnh giác trước các bẫy lừa đảo (Phishing)." 
+2. Công cụ 2: Bing Image Creator / DALL-E 3 (Tạo hình ảnh minh họa) 
+ Prompt đã sử dụng:  
+o Prompt cho icon Mật khẩu: “A 3D icon of a futuristic digital padlock with neon 
+blue and purple lights, clean white background, minimal style, high quality." 
+o Prompt cho icon Link lừa đảo: "A 3D cute illustration of a computer screen 
+showing a warning sign with a fishing hook, cyber scam concept, colorful, clean 
+white background, minimal style." 
+ Kết quả AI trả về: 
+Đánh giá kết quả: AI tạo ra các icon 3D rất bắt mắt, đúng màu sắc neon công nghệ như 
+mô tả, ánh sáng và đổ bóng sắc nét. 
+ Cách chỉnh sửa: 
+o Tách nền chuyên nghiệp: Vì AI tạo ảnh có nền trắng, tôi đã tải các ảnh này về và 
+sử dụng công cụ tách nền (Remove.bg) để biến chúng thành các icon dạng PNG 
+trong suốt, sẵn sàng ghép vào mọi phông nền trên Canva. 
+o Đồng bộ hóa: Tôi tự tay chọn lọc những hình ảnh có chung góc chiếu sáng và tỷ 
+lệ kích thước để tạo tính thống nhất cho toàn bộ Infographic. 
+3. Công cụ 3: Canva AI (Thiết kế bố cục) 
+ Quá trình: Tôi sử dụng tính năng "Magic Design" trên Canva với yêu cầu "Cybersecurity 
+infographic template, blue and neon colors". 
+ Kết quả AI trả về: 
+ 
+Cách chỉnh sửa: Template của Canva AI chỉ giải quyết được phần khung màu cơ bản. 
+Tôi đã can thiệp sâu (đóng góp cá nhân >50%): 
+o Tạo bố cục mới: Xóa bỏ các hình minh họa vector có sẵn của template, thay thế 
+bằng bộ icon 3D đã tự tạo ở bước 2. 
+o Sắp xếp luồng thông tin: Căn chỉnh lại các khối văn bản (text box) theo dạng zic-
+zắc để dẫn dắt mắt người đọc đi qua đủ 5 bước một cách tự nhiên nhất. 
+o Typography (Phông chữ): Tự thay đổi toàn bộ phông chữ mặc định sang phông 
+Montserrat (cho tiêu đề) và Roboto (cho văn bản) để mang lại cảm giác công 
+nghệ, hiện đại. 
+4. Sản phẩm cuối cùng: 
+ 
+ 
+III. So sánh và Phân tích công cụ AI (Đánh giá hiệu quả) 
+Dựa trên quá trình thực hiện, tôi nhận thấy mỗi công cụ đều có thế mạnh riêng nhưng cần sự 
+điều phối của người dùng để ra được sản phẩm tốt nhất: 
+ Google Gemini (Văn bản): Điểm mạnh là tốc độ xử lý nhanh, khả năng hệ thống hóa 
+kiến thức an ninh mạng thành các bước logic rất chính xác. Điểm yếu là văn phong đôi 
+khi thiếu đi sự nhấn nhá, sáng tạo. Con người vẫn cần đóng vai trò biên tập viên để 
+"thổi hồn" vào câu chữ. 
+ Bing Image Creator (Hình ảnh): Điểm mạnh là khả năng biến các ý tưởng trừu tượng 
+(bảo mật, lừa đảo) thành hình ảnh 3D trực quan, thẩm mỹ cao chỉ trong vài giây. Hạn 
+chế là không thể tạo ra ảnh nền trong suốt (PNG) trực tiếp, và đôi khi mất vài lần thử 
+(generate) mới ra được phong cách đồng nhất giữa các icon. 
+ Canva AI (Thiết kế): Điểm mạnh là tính năng Magic Design giúp vượt qua hội chứng 
+"sợ trang giấy trắng", đưa ra các gợi ý phối màu nền cực nhanh. Tuy nhiên, điểm yếu 
+là các bố cục tự động thường khá an toàn, rập khuôn. Quá trình thiết kế thực sự vẫn 
+đòi hỏi thẩm mỹ cá nhân trong việc căn lề, chọn font và sắp xếp khoảng trắng (white 
+space). 
+IV. Vai trò của AI và các vấn đề đạo đức cần cân nhắc 
+1. Cách AI thay đổi quy trình sáng tạo: AI đã thay đổi hoàn toàn cách tôi tiếp cận một dự án 
+thiết kế. Trước đây, tôi mất rất nhiều thời gi
+
+=== BAI6 ===
+BÁO CÁO: ỨNG DỤNG AI MỘT CÁCH CÓ TRÁCH 
+NHIỆM TRONG HỌC TẬP 
+Họ và tên: Trần Ngọc Anh 
+MSSV: 25021640 
+Lớp: [VNU1001_E252011] 
+ 
+I. MỞ ĐẦU 
+Trong vài năm gần đây, trí tuệ nhân tạo (AI) xuất hiện ngày càng nhiều trong môi trường học 
+tập. Sinh viên có thể sử dụng AI để tìm ý tưởng, giải thích kiến thức, hỗ trợ viết nội dung hoặc 
+tổng hợp thông tin nhanh hơn. Điều này giúp việc học trở nên thuận tiện hơn, đặc biệt đối với 
+những môn cần tìm kiếm nhiều tài liệu. 
+Tuy nhiên, AI cũng tạo ra nhiều tranh cãi liên quan đến tính trung thực học thuật. Nếu lạm dụng 
+AI, người học có thể mất dần khả năng tư duy độc lập và phụ thuộc quá nhiều vào công nghệ. Vì 
+vậy, việc sử dụng AI cần đi kèm với trách nhiệm và ý thức cá nhân. 
+Trong bài báo cáo này, em sẽ tìm hiểu chính sách sử dụng AI trong học tập, mô tả quá trình dùng 
+AI để hỗ trợ làm bài, phân tích các vấn đề đạo đức liên quan và đưa ra bộ nguyên tắc cá nhân khi 
+sử dụng AI. 
+ 
+II. NGHIÊN CỨU CHÍNH SÁCH SỬ DỤNG AI CỦA 
+TRƯỜNG ĐẠI HỌC 
+1. Chính sách sử dụng AI trong học tập 
+Hiện nay, nhiều trường đại học tại Việt Nam đã bắt đầu cho phép sinh viên sử dụng AI trong học 
+tập với điều kiện phải sử dụng minh bạch và có trách nhiệm. Một số nguyên tắc chung thường 
+được áp dụng gồm: 
+ Sinh viên được phép dùng AI để hỗ trợ tìm ý tưởng, tham khảo tài liệu, kiểm tra ngữ 
+pháp hoặc giải thích kiến thức. 
+ Không được sao chép hoàn toàn nội dung do AI tạo ra và nộp như sản phẩm cá nhân. 
+ Phải trích dẫn rõ ràng nếu có sử dụng AI trong quá trình học tập hoặc nghiên cứu. 
+ Người học phải chịu trách nhiệm kiểm tra độ chính xác của thông tin do AI cung cấp. 
+ AI không được thay thế hoàn toàn tư duy, phân tích và sáng tạo của sinh viên. Ví dụ, Đại học FPT và Đại học RMIT Việt Nam đều khuyến khích sử dụng AI như công cụ hỗ 
+trợ học tập nhưng nhấn mạnh yêu cầu về tính trung thực học thuật và trách nhiệm cá nhân. 
+2. Nhận xét về chính sách 
+Theo em, việc các trường đại học cho phép sử dụng AI nhưng yêu cầu minh bạch là khá hợp lý. 
+AI hiện nay đã trở thành công cụ phổ biến nên việc cấm hoàn toàn gần như không khả thi. Thay 
+vào đó, sinh viên cần được hướng dẫn cách sử dụng đúng mục đích. 
+Nếu dùng AI hợp lý, sinh viên có thể tiết kiệm thời gian tìm tài liệu và hiểu bài nhanh hơn. 
+Nhưng nếu phụ thuộc quá nhiều, người học sẽ dễ bị giảm khả năng tự nghiên cứu và tư duy phản 
+biện. 
+Vì vậy, các quy định về trích dẫn và trung thực học thuật đóng vai trò rất quan trọng. Theo em, 
+chính sách hiện nay phù hợp vì: 
+ Khuyến khích sinh viên tiếp cận công nghệ mới. 
+ Giảm tình trạng gian lận học thuật. 
+ Giúp sinh viên học cách sử dụng AI đúng mục đích. 
+ Vẫn đảm bảo vai trò chủ động của người học. 
+3. So sánh với một số trường khác 
+Trường đại học Quan điểm về AI 
+Đại học FPT Khuyến khích dùng AI hỗ trợ học tập nhưng 
+phải minh bạch 
+RMIT Việt Nam Cho phép sử dụng AI trong giới hạn môn học 
+quy định 
+Đại học Bách Khoa Nhấn mạnh tính trung thực học thuật và chống 
+sao chép 
+Đại học Hoa Sen Khuyến khích ứng dụng AI nhưng yêu cầu 
+kiểm tra thông tin 
+Từ đó có thể thấy đa số các trường hiện nay đều lựa chọn hướng “sử dụng AI có kiểm soát” thay 
+vì cấm hoàn toàn. 
+ 
+III. THỰC HIỆN NHIỆM VỤ HỌC TẬP VỚI SỰ HỖ 
+TRỢ CỦA AI 
+1. Nhiệm vụ được chọn 
+Em chọn nhiệm vụ học tập là viết một đoạn văn nghị luận ngắn về ảnh hưởng của AI đối với học 
+sinh và sinh viên trong quá trình học tập. 
+ 2. Các prompt đã sử dụng 
+Prompt 1 
+Prompt 2 
+Prompt 3 
+ 
+3. Đầu ra của AI 
+Kết quả AI tạo ra 
+AI đã cung cấp: 
+ Dàn ý gồm mở bài, thân bài và kết luận. 
+ Các lợi ích như tiết kiệm thời gian, hỗ trợ học tập cá nhân hóa và tăng khả năng tìm kiếm 
+thông tin. 
+ Các tác hại như phụ thuộc công nghệ, nguy cơ đạo văn và giảm khả năng tư duy độc lập. 
+ Ví dụ thực tế về việc sinh viên sử dụng ChatGPT để hỗ trợ học tập. 
+ 
+4. Đánh giá và chỉnh sửa đầu ra của AI 
+Sau khi nhận kết quả từ AI, em không sử dụng nguyên văn toàn bộ nội dung mà tiến hành đọc lại 
+và chỉnh sửa. 
+Cụ thể, em đã: 
+ Lược bỏ các ý quá dài hoặc mang tính lặp lại. 
+ Thay đổi cách diễn đạt để phù hợp với văn phong cá nhân. 
+ Kiểm tra lại ví dụ và thông tin. 
+ Viết lại một số câu để dễ hiểu hơn. 
+Ví dụ, AI thường viết theo kiểu khá học thuật và cứng. Em đã chỉnh lại câu văn ngắn gọn hơn để 
+phù hợp với cách viết của sinh viên. 
+Nhờ vậy, bài làm cuối cùng không chỉ dựa vào AI mà vẫn có sự tham gia và suy nghĩ của bản 
+thân em. 
+ 
+5. Trích dẫn việc sử dụng AI 
+Trong quá trình thực hiện bài tập, em có sử dụng ChatGPT để: 
+ Gợi ý ý tưởng. 
+ Hỗ trợ xây dựng dàn ý. 
+ Kiểm tra cách diễn đạt. 
+ Tham khảo nội dung liên quan. 
+Tuy nhiên, toàn bộ nội dung cuối cùng đã được em kiểm tra, chỉnh sửa và bổ sung trước khi 
+hoàn thành báo cáo. 
+Ví dụ cách trích dẫn: 
+OpenAI. (2026). ChatGPT hỗ trợ xây dựng dàn ý và chỉnh sửa nội dung học thuật. 
+Truy cập từ https://chat.openai.com 
+ 
+IV. PHÂN TÍCH CÁC VẤN ĐỀ ĐẠO ĐỨC KHI SỬ 
+DỤNG AI 
+1. Ranh giới giữa hỗ trợ học tập và gian lận học thuật 
+AI có thể giúp sinh viên tìm ý tưởng, sửa lỗi ngữ pháp hoặc giải thích bài học
+
